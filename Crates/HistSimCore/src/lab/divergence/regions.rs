@@ -184,13 +184,9 @@ mod tests {
 
     #[test]
     fn links_are_symmetric_and_connect_every_region() {
+        let topology = Topology::shared();
         for (a, region) in REGIONS.iter().enumerate() {
-        for a in 0..REGION_COUNT {
-            assert!(
-                !topology.neighbors(a).is_empty(),
-                region.id
-                REGIONS[a].id
-            );
+            assert!(!topology.neighbors(a).is_empty(), "{} isolated", region.id);
             for b in 0..REGION_COUNT {
                 assert_eq!(topology.weight(a, b), topology.weight(b, a));
             }
