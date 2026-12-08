@@ -117,3 +117,16 @@ cargo run --release -p histsim_tui                    # play
 cargo test                                             # all tests
 cargo run -p histsim_core --example headless_run       # 150-year AI-only run with decade summaries
 ```
+
+## TUI Modules
+
+| File                                                               | Responsibility                                                   |
+| ------------------------------------------------------------------ | ---------------------------------------------------------------- |
+| `main.rs`                                                          | Terminal setup/teardown and the input/render loop                |
+| `app.rs`                                                           | App state, input handling and real-time pacing (no drawing)      |
+| `exchange_form.rs`                                                 | Exchange proposal form state                                     |
+| `fog.rs`                                                           | Fog of war for the Band lens                                     |
+| `view_preset.rs`                                                   | Map viewports                                                    |
+| `ui/format.rs`                                                     | `LensView`: every own-polity figure goes through `Lens::present` |
+| `ui/*_tab.rs`, `ui/map_view.rs`, `ui/*_screen.rs`, `ui/overlay.rs` | Drawing of each screen part                                      |
+| `ui/text.rs`                                                       | Fixed UI strings (future localization)                           |

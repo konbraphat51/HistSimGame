@@ -53,3 +53,16 @@ cargo run --release -p histsim_tui                    # プレイ
 cargo test                                             # 全テスト
 cargo run -p histsim_core --example headless_run       # AIのみで150年走らせ、10年ごとに要約を表示
 ```
+
+## TUIのモジュール
+
+| ファイル           | 責務                                                  |
+| ------------------ | ----------------------------------------------------- |
+| `main.rs`          | ターミナルの初期化・復元と入力／描画ループ            |
+| `app.rs`           | アプリ状態、入力処理、リアルタイム進行（描画なし）    |
+| `exchange_form.rs` | 交換提案フォームの状態                                |
+| `fog.rs`           | バンドレンズの戦場の霧                                |
+| `view_preset.rs`   | 地図の視点                                            |
+| `ui/format.rs`     | `LensView`: 自政体の数値は全て `Lens::present` を通す |
+| `ui/*_tab.rs` ほか | 各画面部品の描画                                      |
+| `ui/text.rs`       | 固定UI文字列（将来のローカライズ用）                  |
