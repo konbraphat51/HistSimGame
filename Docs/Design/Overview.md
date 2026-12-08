@@ -1,6 +1,6 @@
 # LONGUE DURÉE — Game Design Overview
 
-> Working title. Design draft v0.2 (2026-12-08). Japanese version: [Overview.ja.md](./Overview.ja.md)
+> Working title. Design draft v0.3 (2026-12-08). Japanese version: [Overview.ja.md](./Overview.ja.md)
 
 ## 1. Pitch
 
@@ -59,6 +59,8 @@ Three structures were considered.
 
 - **Real Earth** with **dynamic coastlines** driven by a sea-level curve: at the Last Glacial Maximum sea level was roughly 120 m lower, exposing land bridges such as Beringia, Sunda, Sahul and Doggerland (Lambeck et al., 2014).
 - **Level of detail by era**: eco-region cells in the Paleolithic → land provinces from the Neolithic onward → orbital nodes in the Solar era → real nearby stars in the interstellar era (see [EraProgression.md](./EraProgression.md)).
+- **Knowledge maps**: the player sees the world as their polity knows it, drawn in the cartographic style of the era; borders and blank areas appear as contemporaries knew them ([PresentationDirection.md](./PresentationDirection.md)).
+- **Physical inputs only**: regions differ only by physical and biological layers; which continent gets ahead emerges from geography, contingency and decisions ([GeographyAndDivergence.md](./GeographyAndDivergence.md)). Before a historical bookmark seeds real cultures, all languages, names and cultures are generated ([LanguageAndHeritage.md](./LanguageAndHeritage.md)).
 - **Calibration data**: historical population and land use from HYDE 3.2 (Klein Goldewijk et al., 2017, covering 10,000 BCE–2015 CE); polity-level attributes from the Seshat Global History Databank (Turchin et al., 2015).
 
 ## 6. Shared Core Loop
@@ -82,7 +84,7 @@ flowchart LR
 | B      | Explicit victory conditions (score, domination, etc.)                                                                    |
 | C      | **Era Ledger**: at each era boundary the polity is judged by its own regime's yardstick and by common welfare indicators |
 
-**Recommendation: A + C.** The Era Ledger makes the "different yardsticks" of each regime visible, which reinforces P1 and P6, while the sandbox keeps the counterfactual play that grand strategy players value (Apperley, 2018; Loban, 2021; Grufstedt, 2022). B is only offered as optional multiplayer scenario rules.
+**Recommendation: A + C.** The Era Ledger makes the "different yardsticks" of each regime visible, which reinforces P1 and P6, while the sandbox keeps the counterfactual play that grand strategy players value (Apperley, 2018; Loban, 2021; Grufstedt, 2022). B is only offered as optional multiplayer scenario rules. Losing the polity does not end the game when a successor exists; otherwise an epilogue shows what persisted (continuity floor and Legacy; [ProgressionAndBalance.md](./ProgressionAndBalance.md)).
 
 ## 8. Experience Rationale
 
@@ -104,13 +106,13 @@ flowchart LR
 
 ## 10. Risks
 
-| Risk                                                 | Mitigation                                                                                                                                                 |
-| ---------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Scope explosion (300,000 years × regimes × real map) | Data-driven lenses and protocols; vertical slices; level-of-detail simulation for distant regions                                                          |
-| Teleology and ideological bias                       | P3/P6 as review criteria; each regime's strengths and pathologies are cited from the literature; external review by historians and economists              |
-| Sensitive content (slavery, genocide, colonialism)   | Content policy: atrocities are shown through their consequences and are never the optimal mechanic; consultation with historians                           |
-| AI negotiation across protocols                      | Utility-based AI using each side's own valuation; offline balancing with a hidden reference value (see [InterRegimeExchange.md](./InterRegimeExchange.md)) |
-| Performance                                          | Hierarchical aggregation of pops; coarse simulation for low-relevance regions                                                                              |
+| Risk                                                 | Mitigation                                                                                                                                                                                                                                |
+| ---------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Scope explosion (300,000 years × regimes × real map) | Data-driven lenses and protocols; vertical slices; level-of-detail simulation for distant regions                                                                                                                                         |
+| Teleology and ideological bias                       | P3/P6 as review criteria; each regime's strengths and pathologies are cited from the literature; external review by historians and economists                                                                                             |
+| Sensitive content (slavery, genocide, colonialism)   | Content policy: atrocities are shown through their consequences and are never the optimal mechanic; consultation with historians; content tiers and an atrocity-dominance release test ([EventsAndNarrative.md](./EventsAndNarrative.md)) |
+| AI negotiation across protocols                      | Utility-based AI using each side's own valuation; offline balancing with a hidden reference value (see [InterRegimeExchange.md](./InterRegimeExchange.md))                                                                                |
+| Performance                                          | Hierarchical aggregation of pops; coarse simulation for low-relevance regions                                                                                                                                                             |
 
 ## 11. Evaluation Plan
 
@@ -118,13 +120,36 @@ flowchart LR
 - **Cognitive load**: lens UI vs. unified UI, compared with NASA-TLX (Hart & Staveland, 1988).
 - **Telemetry**: regime adoption, transition frequency, protocol usage, time-to-competence after a lens switch.
 - **Qualitative**: think-aloud sessions on the planned-economy statistics UI (is the noise perceived as fair?).
+- The full plan, including accessibility and uncertainty-calibration checks and milestones aligned to the roadmap, is in [EvaluationPlan.md](./EvaluationPlan.md).
 
 ## 12. Document Map
 
-| Document                                           | Content                                                         |
-| -------------------------------------------------- | --------------------------------------------------------------- |
-| [RegimeSystem.md](./RegimeSystem.md)               | Regime space, Governance Lenses, archetypes, transitions        |
-| [InterRegimeExchange.md](./InterRegimeExchange.md) | Exchange protocols between different economic systems           |
-| [CoreSimulation.md](./CoreSimulation.md)           | Economy, culture, war, technology, law; conceptual architecture |
-| [EraProgression.md](./EraProgression.md)           | Eras, time resolution, map LOD, space and alien civilizations   |
-| [References.md](./References.md)                   | Bibliography                                                    |
+| Document                                                 | Content                                                                    |
+| -------------------------------------------------------- | -------------------------------------------------------------------------- |
+| **Foundations**                                          |                                                                            |
+| [RegimeSystem.md](./RegimeSystem.md)                     | Regime space, Governance Lenses, transitions                               |
+| [ArchetypeCatalog.md](./ArchetypeCatalog.md)             | Every regime archetype and its lens in detail                              |
+| [InterRegimeExchange.md](./InterRegimeExchange.md)       | Exchange protocols between different economic systems                      |
+| [CoreSimulation.md](./CoreSimulation.md)                 | Conceptual architecture of the shared simulation                           |
+| **World and society**                                    |                                                                            |
+| [Economy.md](./Economy.md)                               | Goods, allocation solvers, money, fiscal systems, labor, crises            |
+| [MapAndPopulation.md](./MapAndPopulation.md)             | Map grid, physical layers, carrying capacity, migration, epidemics         |
+| [GeographyAndDivergence.md](./GeographyAndDivergence.md) | Why regions get ahead and fall behind; no built-in winners                 |
+| [LanguageAndHeritage.md](./LanguageAndHeritage.md)       | Generative languages and cultural artifacts, domestication, Heritage Codex |
+| [CultureAndReligion.md](./CultureAndReligion.md)         | Identity, religion, ideology, legitimacy, propaganda and media             |
+| [Technology.md](./Technology.md)                         | Knowledge graph, discovery, diffusion and loss of technology               |
+| [LegalCode.md](./LegalCode.md)                           | Laws, legal procedure and the de jure / de facto gap                       |
+| [WarAndDiplomacy.md](./WarAndDiplomacy.md)               | Military organization, logistics, combat, diplomacy, international orders  |
+| [ArtificialIntelligence.md](./ArtificialIntelligence.md) | Decision-making of non-player polities                                     |
+| **Time and scope**                                       |                                                                            |
+| [EraProgression.md](./EraProgression.md)                 | Eras, time resolution, map level of detail                                 |
+| [EraDetails.md](./EraDetails.md)                         | Era-by-era content                                                         |
+| [SpaceAndXenology.md](./SpaceAndXenology.md)             | Space era and extraterrestrial civilizations                               |
+| **Player experience**                                    |                                                                            |
+| [UserInterface.md](./UserInterface.md)                   | Screens, lens-specific UI, "why?" traces                                   |
+| [EventsAndNarrative.md](./EventsAndNarrative.md)         | Events, chronicle and narrative                                            |
+| [ProgressionAndBalance.md](./ProgressionAndBalance.md)   | Goals, Era Ledger, difficulty, calibration and balance                     |
+| [PresentationDirection.md](./PresentationDirection.md)   | Visual, audio and cultural representation direction                        |
+| [Multiplayer.md](./Multiplayer.md)                       | Multiplayer modes and asymmetric interdependence                           |
+| [EvaluationPlan.md](./EvaluationPlan.md)                 | Player-experience research and validation plan                             |
+| [References.md](./References.md)                         | Bibliography                                                               |

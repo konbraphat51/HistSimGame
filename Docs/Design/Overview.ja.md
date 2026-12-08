@@ -1,6 +1,6 @@
 # LONGUE DURÉE — ゲームデザイン概要
 
-> 仮題。設計ドラフト v0.2（2026-12-08）。英語版（正）: [Overview.md](./Overview.md)
+> 仮題。設計ドラフト v0.3（2026-12-08）。英語版（正）: [Overview.md](./Overview.md)
 
 ## 1. コンセプト
 
@@ -59,6 +59,8 @@
 
 - **実際の地球**。海面変動曲線に基づく**動的海岸線**を持つ。最終氷期最盛期には海面が約120m低く、ベーリンジア・スンダランド・サフル・ドッガーランドなどの陸橋が露出していた（Lambeck et al., 2014）。
 - **時代別の詳細度**: 旧石器時代は生態区セル → 新石器以降は陸上プロヴィンス → 太陽系時代は軌道ノード → 恒星間時代は実在の近傍恒星（[EraProgression.ja.md](./EraProgression.ja.md)）。
+- **知識地図**: プレイヤーは自分の政体が知っている形で世界を見る。地図は時代の地図表現の様式で描かれ、境界や空白は同時代人が知っていた通りに現れる（[PresentationDirection.ja.md](./PresentationDirection.ja.md)）。
+- **入力は物理的なものだけ**: 地域の違いは物理・生物レイヤーのみによる。どの大陸が先行するかは、地理・偶然・意思決定から創発する（[GeographyAndDivergence.ja.md](./GeographyAndDivergence.ja.md)）。歴史ブックマークが実在の文化を与えるまで、言語・名前・文化はすべて生成される（[LanguageAndHeritage.ja.md](./LanguageAndHeritage.ja.md)）。
 - **較正データ**: 人口と土地利用はHYDE 3.2（Klein Goldewijk et al., 2017。紀元前10,000年〜2015年をカバー）、政体属性はSeshat Global History Databank（Turchin et al., 2015）。
 
 ## 6. 共通コアループ
@@ -82,7 +84,7 @@ flowchart LR
 | B   | 明示的勝利条件（スコア、支配など）                                                     |
 | C   | **時代台帳（Era Ledger）**: 時代の節目ごとに、自体制の尺度と共通の厚生指標で政体を評価 |
 
-**推奨: A＋C。** 時代台帳は体制ごとの「異なる物差し」を可視化しP1・P6を強化する。サンドボックスは、グラストプレイヤーが重視する反実仮想的プレイ（Apperley, 2018; Loban, 2021; Grufstedt, 2022）を守る。Bはマルチプレイの任意シナリオルールとしてのみ提供する。
+**推奨: A＋C。** 時代台帳は体制ごとの「異なる物差し」を可視化しP1・P6を強化する。サンドボックスは、グラストプレイヤーが重視する反実仮想的プレイ（Apperley, 2018; Loban, 2021; Grufstedt, 2022）を守る。Bはマルチプレイの任意シナリオルールとしてのみ提供する。後継者がいれば政体を失ってもゲームは終わらない。いなければエピローグで何が残ったかを示す（継続性の下限とレガシー。[ProgressionAndBalance.ja.md](./ProgressionAndBalance.ja.md)）。
 
 ## 8. 体験面の根拠
 
@@ -104,13 +106,13 @@ flowchart LR
 
 ## 10. リスク
 
-| リスク                                                 | 対策                                                                                                                                         |
-| ------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------- |
-| スコープ爆発（30万年×体制×実地図）                     | データ駆動のレンズとプロトコル、バーティカルスライス、遠隔地域の詳細度別シミュレーション                                                     |
-| 目的論・イデオロギー的偏り                             | P3/P6をレビュー基準に。各体制の強み・病理を文献で裏付け、歴史家・経済学者による外部レビュー                                                  |
-| センシティブな内容（奴隷制・ジェノサイド・植民地主義） | コンテンツ方針: 残虐行為は帰結を通じて描き、決して最適解のメカニクスにしない。歴史家への相談                                                 |
-| プロトコル横断のAI交渉                                 | 各側の自前評価関数による効用ベースAI。隠れた参照価値によるオフラインバランス調整（[InterRegimeExchange.ja.md](./InterRegimeExchange.ja.md)） |
-| 性能                                                   | 人口集団の階層的集約、関連度の低い地域の粗いシミュレーション                                                                                 |
+| リスク                                                 | 対策                                                                                                                                                                                                                               |
+| ------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| スコープ爆発（30万年×体制×実地図）                     | データ駆動のレンズとプロトコル、バーティカルスライス、遠隔地域の詳細度別シミュレーション                                                                                                                                           |
+| 目的論・イデオロギー的偏り                             | P3/P6をレビュー基準に。各体制の強み・病理を文献で裏付け、歴史家・経済学者による外部レビュー                                                                                                                                        |
+| センシティブな内容（奴隷制・ジェノサイド・植民地主義） | コンテンツ方針: 残虐行為は帰結を通じて描き、決して最適解のメカニクスにしない。歴史家への相談。コンテンツ階層と、残虐行為が最適解にならないことを確かめるリリース前テスト（[EventsAndNarrative.ja.md](./EventsAndNarrative.ja.md)） |
+| プロトコル横断のAI交渉                                 | 各側の自前評価関数による効用ベースAI。隠れた参照価値によるオフラインバランス調整（[InterRegimeExchange.ja.md](./InterRegimeExchange.ja.md)）                                                                                       |
+| 性能                                                   | 人口集団の階層的集約、関連度の低い地域の粗いシミュレーション                                                                                                                                                                       |
 
 ## 11. 評価計画
 
@@ -118,13 +120,36 @@ flowchart LR
 - **認知負荷**: レンズUIと統一UIをNASA-TLX（Hart & Staveland, 1988）で比較。
 - **テレメトリ**: 体制の採用率、転換頻度、プロトコル使用率、レンズ切替後の熟達までの時間。
 - **質的評価**: 計画経済の統計UIでの思考発話法（ノイズは公平と感じられるか）。
+- アクセシビリティや不確実性表示の較正の検証、ロードマップに合わせたマイルストーンを含む計画の全体は [EvaluationPlan.ja.md](./EvaluationPlan.ja.md) にある。
 
 ## 12. ドキュメント一覧
 
-| ドキュメント                                             | 内容                                             |
-| -------------------------------------------------------- | ------------------------------------------------ |
-| [RegimeSystem.ja.md](./RegimeSystem.ja.md)               | 体制空間、統治レンズ、アーキタイプ、体制転換     |
-| [InterRegimeExchange.ja.md](./InterRegimeExchange.ja.md) | 異なる経済体系間の交換プロトコル                 |
-| [CoreSimulation.ja.md](./CoreSimulation.ja.md)           | 経済・文化・戦争・技術・法典、概念アーキテクチャ |
-| [EraProgression.ja.md](./EraProgression.ja.md)           | 時代区分、時間解像度、地図詳細度、宇宙と異星文明 |
-| [References.ja.md](./References.ja.md)                   | 参考文献                                         |
+| ドキュメント                                                   | 内容                                                                 |
+| -------------------------------------------------------------- | -------------------------------------------------------------------- |
+| **基盤**                                                       |                                                                      |
+| [RegimeSystem.ja.md](./RegimeSystem.ja.md)                     | 体制空間、統治レンズ、体制転換                                       |
+| [ArchetypeCatalog.ja.md](./ArchetypeCatalog.ja.md)             | 全アーキタイプとそのレンズの詳細                                     |
+| [InterRegimeExchange.ja.md](./InterRegimeExchange.ja.md)       | 異なる経済体系間の交換プロトコル                                     |
+| [CoreSimulation.ja.md](./CoreSimulation.ja.md)                 | 共通シミュレーションの概念アーキテクチャ                             |
+| **世界と社会**                                                 |                                                                      |
+| [Economy.ja.md](./Economy.ja.md)                               | 財、配分ソルバー、貨幣、財政、労働、危機                             |
+| [MapAndPopulation.ja.md](./MapAndPopulation.ja.md)             | 地図グリッド、物理レイヤー、環境収容力、移住、疫病                   |
+| [GeographyAndDivergence.ja.md](./GeographyAndDivergence.ja.md) | 地域が先行・後退する理由。組み込みの勝者を置かない                   |
+| [LanguageAndHeritage.ja.md](./LanguageAndHeritage.ja.md)       | 言語と文化的産物の生成、栽培化・家畜化、文化遺産コデックス           |
+| [CultureAndReligion.ja.md](./CultureAndReligion.ja.md)         | アイデンティティ、宗教、イデオロギー、正統性、プロパガンダとメディア |
+| [Technology.ja.md](./Technology.ja.md)                         | 知識グラフ、技術の発見・伝播・喪失                                   |
+| [LegalCode.ja.md](./LegalCode.ja.md)                           | 法、立法手続き、デ・ジュリとデ・ファクトの乖離                       |
+| [WarAndDiplomacy.ja.md](./WarAndDiplomacy.ja.md)               | 軍事組織、兵站、戦闘、外交、国際秩序                                 |
+| [ArtificialIntelligence.ja.md](./ArtificialIntelligence.ja.md) | 非プレイヤー政体の意思決定                                           |
+| **時間と範囲**                                                 |                                                                      |
+| [EraProgression.ja.md](./EraProgression.ja.md)                 | 時代区分、時間解像度、地図詳細度                                     |
+| [EraDetails.ja.md](./EraDetails.ja.md)                         | 時代ごとの内容                                                       |
+| [SpaceAndXenology.ja.md](./SpaceAndXenology.ja.md)             | 宇宙時代と地球外文明                                                 |
+| **プレイヤー体験**                                             |                                                                      |
+| [UserInterface.ja.md](./UserInterface.ja.md)                   | 画面、レンズ別UI、「なぜ？」トレース                                 |
+| [EventsAndNarrative.ja.md](./EventsAndNarrative.ja.md)         | イベント、年代記、物語                                               |
+| [ProgressionAndBalance.ja.md](./ProgressionAndBalance.ja.md)   | 目標、時代台帳、難易度、較正とバランス                               |
+| [PresentationDirection.ja.md](./PresentationDirection.ja.md)   | ビジュアル・音響・文化表象の方針                                     |
+| [Multiplayer.ja.md](./Multiplayer.ja.md)                       | マルチプレイのモードと非対称な相互依存                               |
+| [EvaluationPlan.ja.md](./EvaluationPlan.ja.md)                 | プレイヤー体験の研究と検証の計画                                     |
+| [References.ja.md](./References.ja.md)                         | 参考文献                                                             |
