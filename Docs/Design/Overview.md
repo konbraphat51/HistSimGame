@@ -1,0 +1,117 @@
+# LONGUE DURÉE — Game Design Overview
+
+> Working title. Design draft v0.1 (2026-12-08). Japanese version: [Overview.ja.md](./Overview.ja.md)
+
+## 1. Pitch
+
+A grand strategy game played on the real Earth — and later on the real Solar System and stellar neighborhood — spanning from the emergence of _Homo sapiens_ (c. 300,000 years ago; Hublin et al., 2017) to interplanetary expansion and competition with extraterrestrial civilizations. The player leads one polity through **economy, culture, war, technology, and law**.
+
+The defining feature: **the polity's regime (band egalitarianism / "primitive communism", tributary empire, feudalism, market capitalism, central planning, ...) changes _how the game is played_** — its verbs, the information the player sees, the currency the player spends to act, the measure of success, the typical crises, and the tempo. All regimes coexist in one world, so they must trade, negotiate and fight across incompatible economic logics. This is handled by an explicit layer of **exchange protocols** (gift, tribute, port of trade, market, clearing, special economic zone, ...).
+
+## 2. Design Pillars
+
+| #   | Pillar                           | Meaning                                                                                                                                                                                                                                                    |
+| --- | -------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| P1  | **The regime is the controller** | A regime is not a set of +5% modifiers. It swaps the player's verbs, information, agency currency, success metrics, crisis deck and tempo ("Governance Lens", see [RegimeSystem.md](./RegimeSystem.md)).                                                   |
+| P2  | **The border is the game**       | Interaction between heterogeneous regimes is mediated by exchange protocols with distinct costs and side effects. The same framework covers band-to-band first contact and first contact with aliens ([InterRegimeExchange.md](./InterRegimeExchange.md)). |
+| P3  | **No ladder of history**         | Regimes are regions in a continuous space, not rungs of a ladder. Reversals, side paths and long coexistence are normal (Wolf, 1982; Graeber & Wengrow, 2021). This answers the teleology critique of 4X games (Ford, 2016).                               |
+| P4  | **One world, many scales**       | One continuous world whose temporal and spatial resolution changes with the era ([EraProgression.md](./EraProgression.md)).                                                                                                                                |
+| P5  | **Model-grounded emergence**     | Macro dynamics come from published models (Kremer, 1993; Galor & Weil, 2000; Henrich, 2004; Turchin et al., 2013; Turchin & Nefedov, 2009) and are calibrated against datasets (HYDE 3.2, Seshat) ([CoreSimulation.md](./CoreSimulation.md)).              |
+| P6  | **Even-handed representation**   | Every regime has literature-grounded strengths and pathologies. No regime is the "correct ending of history"; fitness depends on circumstances (Gerschenkron, 1962).                                                                                       |
+
+## 3. The Player's Role
+
+"Head of state" is generalized to **the decision-making locus of a polity**. How much that locus can do is itself bounded by the regime:
+
+- In a band, you **propose** and the group decides; overreaching triggers leveling mechanisms (Boehm, 1999).
+- In a tributary empire, you **decree**, but you only see what your census makes legible (Scott, 1998).
+- In a liberal market economy, you **steer** indirect levers, face elections, and may not control the central bank.
+- In a planned economy, you **command** everything, but see the economy through statistics distorted by the incentives of those who report them (Weitzman, 1980; Kornai, 1980).
+
+Each regime gives a different **agency currency** (consensus, mandate, favor, political capital, plan authority, trust ...). Details are in [RegimeSystem.md](./RegimeSystem.md).
+
+## 4. Campaign Structure
+
+Three structures were considered.
+
+| Option | Description                                                                               | Pros                                                                                | Cons                                                                   |
+| ------ | ----------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------- | ---------------------------------------------------------------------- |
+| **A**  | One seamless campaign with adaptive time resolution, plus "bookmarks" to start at any era | Only option that delivers P4; long-term consequences of regime choices stay visible | Largest scope; hardest balancing across eras                           |
+| **B**  | Separate era games connected by save conversion                                           | Each era can be tuned independently; shippable in parts                             | Continuity breaks at seams; regime drift across eras is lost           |
+| **C**  | Roguelite "era runs" with legacy carry-over                                               | Short sessions; good for onboarding                                                 | Weak sense of a single history; conflicts with grand strategy audience |
+
+**Recommendation: A as the target experience, built era by era.** Development proceeds through vertical slices (section 9), so the internal milestones look like B, but the data model is continuous from day one. C is kept as an optional "Challenge" mode for onboarding.
+
+## 5. Map
+
+- **Real Earth** with **dynamic coastlines** driven by a sea-level curve: at the Last Glacial Maximum sea level was roughly 120 m lower, exposing land bridges such as Beringia, Sunda, Sahul and Doggerland (Lambeck et al., 2014).
+- **Level of detail by era**: eco-region cells in the Paleolithic → land provinces from the Neolithic onward → orbital nodes in the Solar era → real nearby stars in the interstellar era (see [EraProgression.md](./EraProgression.md)).
+- **Calibration data**: historical population and land use from HYDE 3.2 (Klein Goldewijk et al., 2017, covering 10,000 BCE–2015 CE); polity-level attributes from the Seshat Global History Databank (Turchin et al., 2015).
+
+## 6. Shared Core Loop
+
+All regimes share one loop. What changes per regime is the content of each step.
+
+```mermaid
+flowchart LR
+  O["Observe<br/>(regime-filtered information)"] --> D["Decide<br/>(regime verbs, spend agency currency)"]
+  D --> S["Simulate<br/>(shared world: pops, goods, culture, tech, war)"]
+  S --> E["Evaluate<br/>(regime's own metrics + common indicators)"]
+  E --> R["Regime drift<br/>(laws, practice, exchange side effects)"]
+  R --> O
+```
+
+## 7. Goals and Victory
+
+| Option | Description                                                                                                              |
+| ------ | ------------------------------------------------------------------------------------------------------------------------ |
+| A      | Sandbox with regime-specific "Ambitions" (grand strategy convention)                                                     |
+| B      | Explicit victory conditions (score, domination, etc.)                                                                    |
+| C      | **Era Ledger**: at each era boundary the polity is judged by its own regime's yardstick and by common welfare indicators |
+
+**Recommendation: A + C.** The Era Ledger makes the "different yardsticks" of each regime visible, which reinforces P1 and P6, while the sandbox keeps the counterfactual play that grand strategy players value (Apperley, 2018; Loban, 2021; Grufstedt, 2022). B is only offered as optional multiplayer scenario rules.
+
+## 8. Experience Rationale
+
+- **Self-Determination Theory.** Autonomy and competence predict enjoyment and continued play (Ryan, Rigby & Przybylski, 2006; Przybylski, Rigby & Ryan, 2010). Choosing a regime is a strong autonomy expression; each new lens is a fresh competence challenge, which supports long-term engagement.
+- **Cognitive load.** Grand strategy games are notorious for complexity. A lens exposes only the controls and information relevant to the current regime, lowering extraneous load (Sweller, 1988), while the shared core (map, pops, goods) transfers between regimes.
+- **Asymmetry.** Asymmetric roles create interdependence between players (Harris, Hancock & Scott, 2016). In multiplayer, players under different regimes need each other through protocols.
+- **Designed uncertainty.** Noisy planning statistics and unknown alien valuations are intentional uncertainty sources (Costikyan, 2013). They must be legible (confidence bands, explained causes) so they feel fair rather than arbitrary.
+- **Risk: competence loss on regime change.** Switching lens can feel like losing mastery. Mitigation: a "dual power" transition phase, progressive disclosure of new verbs, and an advisor explaining what changed.
+
+## 9. Scope, Vertical Slice and Roadmap
+
+| Slice  | Content                                                                                                                                                                           | Validates                                      | Risk                                                   |
+| ------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------- | ------------------------------------------------------ |
+| **S1** | 1840–1991, Europe + Russia + East Asia. Lenses: Tributary, Feudal, Liberal Capitalism, Central Planning. Protocols: Tribute, Port of Trade, Market, Unequal Treaty, Clearing, SEZ | P1 and P2 at maximum diversity                 | Heavy economy simulation; sensitive modern history     |
+| S2     | 300,000 BP–3,000 BCE prologue. Lenses: Band, Chiefdom, Early State. Protocols: Gift, Silent Trade, Raid, Tribute                                                                  | P4 (time scaling) and emergent state formation | Little protocol diversity; no market vs. plan contrast |
+| S3     | Space era only                                                                                                                                                                    | Novelty                                        | Detached from the historical core                      |
+
+**Recommendation: S1 → S2 → fill the middle eras → space.** S1 tests the two features that make the game distinct (regime lenses and inter-regime exchange) where they are richest. Before S1, a paper/spreadsheet prototype of the exchange protocols is built to tune their parameters.
+
+## 10. Risks
+
+| Risk                                                 | Mitigation                                                                                                                                                 |
+| ---------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Scope explosion (300,000 years × regimes × real map) | Data-driven lenses and protocols; vertical slices; level-of-detail simulation for distant regions                                                          |
+| Teleology and ideological bias                       | P3/P6 as review criteria; each regime's strengths and pathologies are cited from the literature; external review by historians and economists              |
+| Sensitive content (slavery, genocide, colonialism)   | Content policy: atrocities are shown through their consequences and are never the optimal mechanic; consultation with historians                           |
+| AI negotiation across protocols                      | Utility-based AI using each side's own valuation; offline balancing with a hidden reference value (see [InterRegimeExchange.md](./InterRegimeExchange.md)) |
+| Performance                                          | Hierarchical aggregation of pops; coarse simulation for low-relevance regions                                                                              |
+
+## 11. Evaluation Plan
+
+- **Player experience**: PENS (Ryan, Rigby & Przybylski, 2006) per regime; a custom "Perceived Regime Distinctiveness" scale (to be validated).
+- **Cognitive load**: lens UI vs. unified UI, compared with NASA-TLX (Hart & Staveland, 1988).
+- **Telemetry**: regime adoption, transition frequency, protocol usage, time-to-competence after a lens switch.
+- **Qualitative**: think-aloud sessions on the planned-economy statistics UI (is the noise perceived as fair?).
+
+## 12. Document Map
+
+| Document                                           | Content                                                         |
+| -------------------------------------------------- | --------------------------------------------------------------- |
+| [RegimeSystem.md](./RegimeSystem.md)               | Regime space, Governance Lenses, archetypes, transitions        |
+| [InterRegimeExchange.md](./InterRegimeExchange.md) | Exchange protocols between different economic systems           |
+| [CoreSimulation.md](./CoreSimulation.md)           | Economy, culture, war, technology, law; conceptual architecture |
+| [EraProgression.md](./EraProgression.md)           | Eras, time resolution, map LOD, space and alien civilizations   |
+| [References.md](./References.md)                   | Bibliography                                                    |
