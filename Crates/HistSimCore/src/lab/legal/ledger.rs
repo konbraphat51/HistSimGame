@@ -1,5 +1,6 @@
 //! The five agency stocks, the per-step ledger explaining their changes, and the structured event log.
 
+use super::archetype::Archetype;
 use super::text::{Domain, Stock};
 
 /// Why a stock changed; the UI turns it into text.
@@ -210,11 +211,13 @@ pub enum Event {
     ArchetypeChanged,
 }
 
-/// An event with the season it happened in.
+/// An event with the season and polity it happened in.
 #[derive(Clone, Debug, PartialEq)]
 pub struct LogEntry {
     /// Season counter.
     pub step: u32,
+    /// Polity whose procedure the event's stage and player indices refer to.
+    pub archetype: Archetype,
     /// What happened.
     pub event: Event,
 }

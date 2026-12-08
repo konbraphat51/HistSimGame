@@ -67,6 +67,17 @@ impl Domain {
         }
     }
 
+    /// Short domain name for compact layouts.
+    pub fn short_name(self) -> Text {
+        match self {
+            Domain::Property => Text::new("Property", "財産"),
+            Domain::Labor => Text::new("Labor", "労働"),
+            Domain::Trade => Text::new("Trade", "交易"),
+            Domain::Religion => Text::new("Religion", "宗教"),
+            Domain::Justice => Text::new("Justice", "司法"),
+        }
+    }
+
     /// Salience weight `ω` of the domain in the tension sum (LegalCode.md §6.3).
     pub fn salience(self) -> f64 {
         match self {
@@ -82,39 +93,39 @@ impl Domain {
     pub fn ladder(self) -> [Text; LEVEL_COUNT] {
         match self {
             Domain::Property => [
-                Text::new("Customary commons", "慣習的共有地"),
-                Text::new("Chiefly stewardship", "首長の管理"),
-                Text::new("Lord/state tenure", "領主・国家保有"),
-                Text::new("Private title", "私的所有権"),
-                Text::new("Registry + mortgage", "登記・抵当市場"),
+                Text::new("Commons", "慣習的共有地"),
+                Text::new("Chiefly", "首長の管理"),
+                Text::new("Lord/state", "領主・国家"),
+                Text::new("Private", "私的所有権"),
+                Text::new("Registry mkt", "登記市場"),
             ],
             Domain::Labor => [
                 Text::new("Slavery", "奴隷制"),
                 Text::new("Serfdom", "農奴制"),
-                Text::new("Bonded/assigned", "拘束・割当労働"),
-                Text::new("Free contract", "自由契約"),
-                Text::new("Codetermination", "共同決定"),
+                Text::new("Bonded", "拘束・割当"),
+                Text::new("Contract", "自由契約"),
+                Text::new("Co-determine", "共同決定"),
             ],
             Domain::Trade => [
                 Text::new("Closed", "閉鎖"),
-                Text::new("Monopoly/staple", "独占・集散権"),
-                Text::new("Licensed ports", "特許港"),
-                Text::new("Tariff-managed", "関税管理"),
-                Text::new("Free + convertible", "自由・交換可能"),
+                Text::new("Monopoly", "独占・集散"),
+                Text::new("Licensed", "特許港"),
+                Text::new("Tariffs", "関税管理"),
+                Text::new("Free trade", "自由貿易"),
             ],
             Domain::Religion => [
-                Text::new("Compulsory cult", "国教の強制"),
-                Text::new("Established church", "公認教会"),
+                Text::new("Compulsory", "国教の強制"),
+                Text::new("Established", "公認教会"),
                 Text::new("Toleration", "寛容"),
-                Text::new("Freedom of conscience", "良心の自由"),
-                Text::new("Secular state", "世俗国家"),
+                Text::new("Conscience", "良心の自由"),
+                Text::new("Secular", "世俗国家"),
             ],
             Domain::Justice => [
-                Text::new("Custom + feud", "慣習・復讐"),
+                Text::new("Custom/feud", "慣習・復讐"),
                 Text::new("Lord's court", "領主裁判"),
-                Text::new("Crown/party courts", "王・党の裁判所"),
+                Text::new("Crown court", "王・党の裁判"),
                 Text::new("Written code", "成文法典"),
-                Text::new("Judicial review", "違憲審査"),
+                Text::new("Court review", "違憲審査"),
             ],
         }
     }
@@ -160,9 +171,9 @@ impl Stock {
         match self {
             Stock::Coalition => Text::new("Coalition support", "連合の支持"),
             Stock::Attention => Text::new("Admin attention", "行政の注意力"),
-            Stock::Commitment => Text::new("Credible commitment", "信頼できる約束"),
+            Stock::Commitment => Text::new("Commitment", "約束の信頼性"),
             Stock::Fiscal => Text::new("Fiscal capacity", "財政能力"),
-            Stock::Compliance => Text::new("Voluntary compliance", "準自発的遵守"),
+            Stock::Compliance => Text::new("Compliance", "準自発的遵守"),
         }
     }
 }

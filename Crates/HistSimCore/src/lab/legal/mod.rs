@@ -323,6 +323,14 @@ impl LegalSim {
     pub fn domain_tension(&self, domain: Domain) -> f64 {
         self.tension_by_domain[domain.index()]
     }
+    /// Chance per season that tension triggers evasion.
+    pub fn evasion_risk(&self) -> f64 {
+        ((self.tension - 0.15) * 0.8).clamp(0.0, 0.6)
+    }
+    /// Chance per season that tension triggers a revolt.
+    pub fn revolt_risk(&self) -> f64 {
+        ((self.tension - 0.40) * 0.7).clamp(0.0, 0.5)
+    }
     /// Tension as the ruler's reports show it.
     pub fn observed_tension(&self) -> f64 {
         let observed: [f64; DOMAIN_COUNT] =
@@ -604,6 +612,7 @@ impl LegalSim {
     fn record(&mut self, event: Event) {
         self.log.push(LogEntry {
             step: self.season,
+            archetype: self.archetype,
             event,
         });
     }
@@ -803,14 +812,14 @@ impl LegalSim {
             return;
         }
         let worst = self.worst_domain();
-        if evade_roll < ((self.tension - 0.15) * 0.8).clamp(0.0, 0.6) {
+        if evade_roll < self.evasion_risk() {
             self.stocks
                 .apply(&mut self.ledger, Stock::Fiscal, -0.04, Cause::Evasion);
             self.stocks
                 .apply(&mut self.ledger, Stock::Compliance, -0.02, Cause::Evasion);
             self.record(Event::Evasion { domain: worst });
         }
-        if revolt_roll < ((self.tension - 0.40) * 0.7).clamp(0.0, 0.5) {
+        if revolt_roll < self.revolt_risk() {
             self.stocks
                 .apply(&mut self.ledger, Stock::Coalition, -0.15, Cause::Revolt);
             self.stocks
