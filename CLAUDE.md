@@ -143,3 +143,11 @@ export default {
 ## Claude Notes
 
 =Claude can freely edit below this line. Use this area to share project knowledge throught different chat sessions. Capture conventions, structure, commands, and gotchas so that agents joining later stay consistent with existing decisions.=
+
+- Project: HistSimGame (working title "LONGUE DURÉE"), a grand strategy game where the regime (band, tributary, feudal, liberal capitalism, central planning, ...) changes the gameplay itself, and different regimes trade through explicit exchange protocols.
+- Design docs live in `Docs/Design/` (Overview, RegimeSystem, InterRegimeExchange, CoreSimulation, EraProgression, References), each with a `.ja.md` twin. Code architecture: `Docs/Architecture.md`.
+- Language: Rust (user's choice; native, browser not required). Cargo workspace; crates in `Crates/<UpperCamelCase>/` with snake_case package names (`histsim_core`, `histsim_tui`). Inside `src/`, module files and directories are snake_case because Rust ties them to module names.
+- `histsim_core` must stay UI-agnostic. The frontend is a ratatui TUI (real world map via `canvas::Map`), chosen because it runs in Windows Terminal and can be verified headlessly with `TestBackend`.
+- Key terms: Regime vector / Archetype / Governance Lens (verbs, InfoMode, agency currency) / Exchange Protocol / Trade policy as gateway / contamination / leakage / de jure vs de facto tension.
+- Balancing aid: `cargo run -p histsim_core --example headless_run` prints decade summaries of an AI-only run.
+- Markdown is formatted with `pnpm dlx prettier@3 --write "**/*.md"`; Rust with `cargo fmt`.
