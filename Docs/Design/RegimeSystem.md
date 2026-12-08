@@ -213,6 +213,13 @@ The full archetype catalog is in [ArchetypeCatalog.md](./ArchetypeCatalog.md). T
 | Verbs           | Research style: how the lens acts on knowledge (adopt or reject, academies and patents, markets, missions)                                                                                      | [Technology.md](./Technology.md)                                                   |
 | UI paradigm     | Presentation voice: tone, pacing, sound and primary screen; transitions blend between voices                                                                                                    | [PresentationDirection.md](./PresentationDirection.md)                             |
 
+Further decisions from [ArchetypeCatalog.md](./ArchetypeCatalog.md) and [LegalCode.md](./LegalCode.md):
+
+- **Agency currency = five real stocks** (coalition support, administrative attention, credible commitment, fiscal and material capacity, quasi-voluntary compliance). Each lens names the stock that binds it; a constraint view shows the raw state. This replaces abstract per-lens scalars.
+- **InfoMode vocabulary** gains `Testimony` (named sources, no tallies), `Telemetry` (sensor data with blind spots and Goodhart distortion) and `ModelOutput` (forecasts with limited explanation); each mode requires its institutions.
+- **Law procedure** is a veto-player model with stage templates per archetype ([LegalCode.md](./LegalCode.md) §9); legitimacy tension $T$ is a first-class quantity computed from clause enforcement, norm distance and exemptions (§6); infrastructural power is never legislated, only required.
+- §6 below is a summary; the full set of 22 archetypes with prototype vectors is in the catalog.
+
 Regime-vector refinements, kept as **derived quantities, not new axes**:
 
 - Society power **s** is the sum of named organized components (churches, assemblies, guilds, press, parties, unions; [CultureAndReligion.md](./CultureAndReligion.md)).

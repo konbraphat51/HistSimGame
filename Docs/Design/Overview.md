@@ -41,7 +41,7 @@ Consequences: unequal and even hopeless starting positions are acceptable if his
 - In a liberal market economy, you **steer** indirect levers, face elections, and may not control the central bank.
 - In a planned economy, you **command** everything, but see the economy through statistics distorted by the incentives of those who report them (Weitzman, 1980; Kornai, 1980).
 
-Each regime gives a different **agency currency** (consensus, mandate, favor, political capital, plan authority, trust ...). Details are in [RegimeSystem.md](./RegimeSystem.md).
+Each regime gives a different **agency currency** (consensus, mandate, favor, political capital, plan authority, trust ...). These are not mana bars: each name is the regime's label for whichever of five real stocks binds it — coalition support, administrative attention, credible commitment, fiscal and material capacity, quasi-voluntary compliance — and the raw state behind it can always be inspected ([ArchetypeCatalog.md](./ArchetypeCatalog.md) §2). Details are in [RegimeSystem.md](./RegimeSystem.md).
 
 ## 4. Campaign Structure
 
