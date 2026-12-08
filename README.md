@@ -54,5 +54,5 @@ pnpm dlx prettier@3 --write "**/*.md"               # format Markdown
 
 ## Documents
 
-- Design: [Docs/Design/](./Docs/Design/) (Overview, RegimeSystem, InterRegimeExchange, CoreSimulation, EraProgression, References)
+- Design: [Docs/Design/](./Docs/Design/). Start with [Overview.md](./Docs/Design/Overview.md); its §12 lists all 26 design documents (regimes, exchange, economy, map, geography, language and heritage, culture, technology, law, war, AI, eras, space, UI, events, progression, presentation, multiplayer, evaluation, references)
 - Code architecture: [Docs/Architecture.md](./Docs/Architecture.md)
