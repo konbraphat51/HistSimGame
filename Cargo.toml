@@ -1,6 +1,6 @@
 [workspace]
 resolver = "2"
-members = ["Crates/HistSimCore", "Crates/HistSimTui"]
+members = ["Crates/HistSimCore", "Crates/HistSimTui", "Crates/HistSimLab"]
 
 [workspace.package]
 edition = "2024"

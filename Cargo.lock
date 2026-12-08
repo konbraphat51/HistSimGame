@@ -471,6 +471,16 @@ name = "histsim_core"
 version = "0.1.0"
 
 [[package]]
+name = "histsim_lab"
+version = "0.1.0"
+dependencies = [
+ "crossterm",
+ "histsim_core",
+ "ratatui",
+ "unicode-width",
+]
+
+[[package]]
 name = "histsim_tui"
 version = "0.1.0"
 dependencies = [

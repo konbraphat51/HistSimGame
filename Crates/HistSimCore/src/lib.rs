@@ -5,6 +5,7 @@
 pub mod ai;
 pub mod exchange;
 pub mod goods;
+pub mod lab;
 pub mod lens;
 pub mod regime;
 pub mod rng;
