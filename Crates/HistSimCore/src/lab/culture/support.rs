@@ -9,11 +9,11 @@ const CREDIBILITY_DECAY: f64 = 0.05;
 /// Credibility regained per year while propaganda is off.
 const CREDIBILITY_RECOVERY: f64 = 0.015;
 /// Welfare lost per unit shock level and vulnerability.
-const SHOCK_WELFARE_LOSS: f64 = 0.5;
+const SHOCK_WELFARE_LOSS: f64 = 0.8;
 /// Welfare gained from trade at full intensity and full market acceptance.
 const TRADE_WELFARE_GAIN: f64 = 0.15;
 /// Diffuse support: goodwill independent of outputs (Easton's reservoir).
-const DIFFUSE_SUPPORT: f64 = 0.04;
+const DIFFUSE_SUPPORT: f64 = 0.02;
 /// Cost-of-speaking scale at full fear.
 const SPEAKING_COST: f64 = 0.45;
 /// Hidden gap needed for a mass revelation to count as a cascade.

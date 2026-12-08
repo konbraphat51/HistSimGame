@@ -5,13 +5,13 @@ use super::{AXIS_COUNT, CultureLab, ELITE, Event, PopFlow, Receptiveness, profil
 /// Content-bias attractor per axis: some variants are intrinsically sticky.
 const CONTENT_TARGET: [f64; AXIS_COUNT] = [0.65, 0.30, 0.70, 0.70, 0.25];
 /// Content-bias weight per axis (ritual and kin terms persist most).
-const CONTENT_WEIGHT: [f64; AXIS_COUNT] = [1.0, 0.2, 1.2, 0.5, 0.2];
+const CONTENT_WEIGHT: [f64; AXIS_COUNT] = [1.0, 0.1, 1.2, 0.5, 0.1];
 /// Weight of pops from other regions when forming the local majority.
-const CROSS_REGION_WEIGHT: f64 = 0.15;
+const CROSS_REGION_WEIGHT: f64 = 0.04;
 /// Yearly fraction of the gap to the foreign profile a converting elite closes.
 const ELITE_CONVERSION_RATE: f64 = 0.06;
 /// Smoothed contamination above which a pop reacts with a nativist backlash.
-const BACKLASH_TOLERANCE: f64 = 0.012;
+const BACKLASH_TOLERANCE: f64 = 0.025;
 /// Identity salience gained per backlash.
 const BACKLASH_SALIENCE: f64 = 0.08;
 /// Years between two backlashes of the same pop.

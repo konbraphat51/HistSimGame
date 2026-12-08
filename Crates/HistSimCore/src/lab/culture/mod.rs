@@ -346,8 +346,8 @@ impl CultureLab {
         let mut lab = Self {
             pops,
             params: Params {
-                conformity: 0.10,
-                prestige: 0.06,
+                conformity: 0.05,
+                prestige: 0.04,
                 content: 0.03,
                 drift: 0.01,
                 contact_rate: 0.08,
