@@ -67,7 +67,7 @@ pub enum Origin {
 /// Factors of the discovery hazard `h = h0 · r · E · C · I · S · awareness · funding`.
 #[derive(Clone, Debug, Default)]
 pub struct HazardBreakdown {
-    /// Base hazard of the node.
+    /// Base hazard of the node, calibrated.
     pub base: f64,
     /// Readiness from soft prerequisites.
     pub readiness: f64,
@@ -328,6 +328,11 @@ impl KnowledgeWorld {
         }
     }
 
+    /// Calendar year of a step.
+    pub fn year_of(&self, step: u32) -> i32 {
+        START_YEAR + step as i32 * STEP_YEARS
+    }
+
     /// Calendar year of the current step.
     pub fn year(&self) -> i32 {
         START_YEAR + self.step as i32 * STEP_YEARS
@@ -476,7 +481,7 @@ impl KnowledgeWorld {
         let fit = p.style.profile().fit[def.field.index()];
         let funding = if p.funded[node] > 0 { 3.0 } else { 1.0 };
         let mut b = HazardBreakdown {
-            base: def.base_hazard,
+            base: HAZARD_SCALE * def.base_hazard,
             readiness: self.readiness(polity, node),
             explorers,
             explorer_factor: (explorers / 20.0).sqrt(),
@@ -489,8 +494,7 @@ impl KnowledgeWorld {
             funding,
             ..HazardBreakdown::default()
         };
-        b.hazard = HAZARD_SCALE
-            * b.base
+        b.hazard = b.base
             * b.readiness
             * b.explorer_factor
             * b.connectivity_factor
