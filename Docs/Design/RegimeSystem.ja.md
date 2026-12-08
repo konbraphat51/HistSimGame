@@ -1,6 +1,6 @@
 # 体制システムと統治レンズ
 
-> 設計ドラフト v0.1。英語版（正）: [RegimeSystem.md](./RegimeSystem.md)。概要: [Overview.ja.md](./Overview.ja.md)
+> 設計ドラフト v0.2。英語版（正）: [RegimeSystem.md](./RegimeSystem.md)。概要: [Overview.ja.md](./Overview.ja.md)
 
 ## 1. 課題
 
@@ -204,3 +204,23 @@ stateDiagram-v2
 - **等しい強さではなく、状況への適応度。** 各体制は異なる環境で最も強い: 計画は後発工業化と動員（Gerschenkron, 1962）、市場はフロンティアのイノベーションと情報処理（Hayek, 1945）、バンドは低密度下の回復力、貢納制帝国は大規模公共事業への労働動員。
 - **全ての強みには文献に根拠を持つ病理がある**（5節の危機デッキ）。
 - **行き止まりの体制はない。** 全アーキタイプに出口となる転換があり、終着点となる体制は存在しない。
+
+## 10. 詳細設計との統合
+
+全アーキタイプの一覧は [ArchetypeCatalog.ja.md](./ArchetypeCatalog.ja.md) にある。詳細設計書はレンズにさらに項目を加えることを提案した。**決定: これらは新しいスロットではなく、既存の8スロット内の項目とする。** プレイヤーにとってレンズを8概念のモデルに保つためである（認知負荷、[Overview.ja.md](./Overview.ja.md) §8）。
+
+| スロット     | 追加項目                                                                                                                                                      | 出典                                                                                           |
+| ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
+| 情報         | 認識の形式: どの種類の `Shown` が現れるか（正確、概算、範囲、言葉、古い情報、噂、不明、係争中）、情報が古くなる要因、噂の経路。指揮様式。知覚される原因の語彙 | [UserInterface.ja.md](./UserInterface.ja.md)、[WarAndDiplomacy.ja.md](./WarAndDiplomacy.ja.md) |
+| 権能通貨     | 戦争疲弊を入力に加える                                                                                                                                        | [WarAndDiplomacy.ja.md](./WarAndDiplomacy.ja.md) §9.1                                          |
+| 成功指標     | アンビション: 意思決定主体が測定可能な目標に公に関与すること                                                                                                  | [ProgressionAndBalance.ja.md](./ProgressionAndBalance.ja.md)                                   |
+| 動詞         | 研究様式: レンズが知識にどう働きかけるか（採否、アカデミーと特許、市場、ミッション）                                                                          | [Technology.ja.md](./Technology.ja.md)                                                         |
+| UIパラダイム | 提示の声: 語り口、ペース、音、主画面。体制転換時は声が混ざり合う                                                                                              | [PresentationDirection.ja.md](./PresentationDirection.ja.md)                                   |
+
+体制ベクトルの精緻化は、**新しい軸ではなく派生量**として扱う。
+
+- 社会の力 **s** は、名前のある組織的構成要素（教会、議会、ギルド、報道、政党、労働組合）の和である（[CultureAndReligion.ja.md](./CultureAndReligion.ja.md)）。
+- インフラ的権力 **i** は財政能力と法的能力の合成である（[Economy.ja.md](./Economy.ja.md)）。階級の力が体制の漂流を形式的に駆動する。
+- 勝利連合（セレクトレート）の規模は体制ベクトルと派閥から導く（[ArtificialIntelligence.ja.md](./ArtificialIntelligence.ja.md) §11）。
+- プロヴィンスごとの体制レイヤー（§8）はゾーン・オブジェクトとして実装する（[MapAndPopulation.ja.md](./MapAndPopulation.ja.md)）。
+- 初期の宇宙居住区は空気と水を正確に計量するため、植民地のレンズは計画型やコモンズ型に寄る（[SpaceAndXenology.ja.md](./SpaceAndXenology.ja.md)）。

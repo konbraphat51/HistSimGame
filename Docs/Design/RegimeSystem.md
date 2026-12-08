@@ -1,6 +1,6 @@
 # Regime System and Governance Lenses
 
-> Design draft v0.1. Japanese version: [RegimeSystem.ja.md](./RegimeSystem.ja.md). Overview: [Overview.md](./Overview.md)
+> Design draft v0.2. Japanese version: [RegimeSystem.ja.md](./RegimeSystem.ja.md). Overview: [Overview.md](./Overview.md)
 
 ## 1. Problem
 
@@ -200,3 +200,23 @@ One polity can contain zones running different regimes: special economic zones, 
 - **Situational fitness, not equal power.** Each regime is strongest in different environments: planning in catch-up industrialization and mobilization (Gerschenkron, 1962), markets in frontier innovation and information processing (Hayek, 1945), bands in resilience under low density, tributary empires in mobilizing labor for large public works.
 - **Every strength has a literature-grounded pathology** (section 5 crisis decks).
 - **No regime is a dead end.** Every archetype has outgoing transitions; none is terminal.
+
+## 10. Integration with the Detailed Designs
+
+The full archetype catalog is in [ArchetypeCatalog.md](./ArchetypeCatalog.md). The detailed documents proposed further lens fields. **Decision: they become fields inside the existing eight slots, not new slots**, so the lens stays an eight-concept model for players (cognitive load, [Overview.md](./Overview.md) §8).
+
+| Slot            | Added fields                                                                                                                                                                                    | Source                                                                             |
+| --------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- |
+| Information     | Epistemic form: which kinds of `Shown` appear (exact, approximate, range, word, stale, rumor, unknown, contested), staleness drivers, rumor channels; command style; perceived-cause vocabulary | [UserInterface.md](./UserInterface.md), [WarAndDiplomacy.md](./WarAndDiplomacy.md) |
+| Agency currency | War exhaustion as an input                                                                                                                                                                      | [WarAndDiplomacy.md](./WarAndDiplomacy.md) §9.1                                    |
+| Success metrics | Ambitions: public commitments of the decision locus to measurable targets                                                                                                                       | [ProgressionAndBalance.md](./ProgressionAndBalance.md)                             |
+| Verbs           | Research style: how the lens acts on knowledge (adopt or reject, academies and patents, markets, missions)                                                                                      | [Technology.md](./Technology.md)                                                   |
+| UI paradigm     | Presentation voice: tone, pacing, sound and primary screen; transitions blend between voices                                                                                                    | [PresentationDirection.md](./PresentationDirection.md)                             |
+
+Regime-vector refinements, kept as **derived quantities, not new axes**:
+
+- Society power **s** is the sum of named organized components (churches, assemblies, guilds, press, parties, unions; [CultureAndReligion.md](./CultureAndReligion.md)).
+- Infrastructural power **i** is a composite of fiscal and legal capacity ([Economy.md](./Economy.md)); class power is the formal driver of regime drift.
+- The size of the winning coalition (selectorate) is derived from the regime vector and factions ([ArtificialIntelligence.md](./ArtificialIntelligence.md) §11).
+- Per-province regime layers (§8) are implemented as Zone objects ([MapAndPopulation.md](./MapAndPopulation.md)).
+- Early space habitats measure air and water exactly, which biases colony lenses toward planning or commons ([SpaceAndXenology.md](./SpaceAndXenology.md)).
