@@ -19,7 +19,9 @@ cargo run --release -p histsim_tui
 ## Run (second time and later)
 
 ```bash
-cargo run --release -p histsim_tui
+cargo run --release -p histsim_tui                 # main prototype (1840 scenario)
+cargo run --release -p histsim_lab                 # experience labs (one prototype per design aspect)
+cargo run --release -p histsim_lab -- heritage 42  # open a lab directly with a fixed seed
 ```
 
 ## How to Play
@@ -46,7 +48,8 @@ Try the same scenario as Great Britain (exact market figures), Qing (census-limi
 ## Important Commands
 
 ```bash
-cargo test                                          # all tests (core + TUI rendering tests)
+cargo test                                          # all tests (core + TUI + lab rendering tests)
+cargo run --release -p histsim_lab -- [lab] [seed]  # experience labs (lab: heritage, divergence, knowledge, culture, allocation, legal, warfare, colony)
 cargo run -p histsim_core --example headless_run    # AI-only 150-year run with decade summaries
 cargo fmt && cargo clippy                           # format and lint Rust
 pnpm dlx prettier@3 --write "**/*.md"               # format Markdown
@@ -55,4 +58,5 @@ pnpm dlx prettier@3 --write "**/*.md"               # format Markdown
 ## Documents
 
 - Design: [Docs/Design/](./Docs/Design/). Start with [Overview.md](./Docs/Design/Overview.md); its §12 lists all 26 design documents (regimes, exchange, economy, map, geography, language and heritage, culture, technology, law, war, AI, eras, space, UI, events, progression, presentation, multiplayer, evaluation, references)
+- Experience labs: [Docs/Labs/README.md](./Docs/Labs/README.md). Five-minute playable prototypes of eight design aspects (language and heritage, geography and divergence, technology, culture and religion, economy, law and agency, war and bargaining, space colony) with play guides
 - Code architecture: [Docs/Architecture.md](./Docs/Architecture.md)

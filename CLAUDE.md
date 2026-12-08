@@ -156,3 +156,5 @@ export default {
 - Key terms: Regime vector / Archetype / Governance Lens (verbs, InfoMode, agency currency) / Exchange Protocol / Trade policy as gateway / contamination / leakage / de jure vs de facto tension.
 - Balancing aid: `cargo run -p histsim_core --example headless_run` prints decade summaries of an AI-only run.
 - Markdown is formatted with `pnpm dlx prettier@3 --write "**/*.md"`; Rust with `cargo fmt`.
+- Experience labs (`Crates/HistSimLab`, binary `histsim-lab [lab] [seed]`): one playable prototype per design aspect. Model in `histsim_core::lab::<topic>` (UI-agnostic), screen in `histsim_lab::labs::<topic>`, headless tests in `Crates/HistSimLab/tests/<topic>.rs`, guide in `Docs/Labs/<Topic>.md` + `.ja.md` (index: `Docs/Labs/README.md`). All lab strings go through `Lang::pick(en, ja)`; the launcher reserves Esc/F1/F2 and fits the footer to the width, so order `Lab::keys` by importance.
+- In headless tests, render through `tests/common.rs` (`render` skips the padding cell after wide characters, so Japanese assertions work).

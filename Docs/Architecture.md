@@ -2,12 +2,13 @@
 
 > Japanese version: [Architecture.ja.md](./Architecture.ja.md). Design: [Design/Overview.md](./Design/Overview.md)
 
-The prototype is a Cargo workspace with two crates:
+The prototype is a Cargo workspace with three crates:
 
 | Crate          | Directory            | Responsibility                                                                                     |
 | -------------- | -------------------- | -------------------------------------------------------------------------------------------------- |
 | `histsim_core` | `Crates/HistSimCore` | UI-agnostic simulation: regimes, governance lenses, economy, exchange protocols, AI, 1840 scenario |
 | `histsim_tui`  | `Crates/HistSimTui`  | Terminal frontend (ratatui + crossterm) on the real world map; binary `histsim`                    |
+| `histsim_lab`  | `Crates/HistSimLab`  | Experience labs: one small playable prototype per design aspect; binary `histsim-lab`              |
 
 The core never depends on the frontend, so a graphical frontend (e.g. egui or Bevy) can be added later without touching the simulation.
 
@@ -114,6 +115,7 @@ sequenceDiagram
 
 ```bash
 cargo run --release -p histsim_tui                    # play
+cargo run --release -p histsim_lab -- [lab] [seed]    # experience labs
 cargo test                                             # all tests
 cargo run -p histsim_core --example headless_run       # 150-year AI-only run with decade summaries
 ```
@@ -130,3 +132,53 @@ cargo run -p histsim_core --example headless_run       # 150-year AI-only run wi
 | `ui/format.rs`                                                     | `LensView`: every own-polity figure goes through `Lens::present` |
 | `ui/*_tab.rs`, `ui/map_view.rs`, `ui/*_screen.rs`, `ui/overlay.rs` | Drawing of each screen part                                      |
 | `ui/text.rs`                                                       | Fixed UI strings (future localization)                           |
+
+## Experience Labs
+
+Each lab prototypes one design aspect ([Labs/README.md](./Labs/README.md)). Its model lives in `histsim_core::lab::<topic>` (UI-agnostic, unit-tested) and its screen in `histsim_lab::labs::<topic>`, so a lab model can later be promoted into the main simulation without the TUI.
+
+```mermaid
+classDiagram
+  class App {
+    labs: Vec~Box~dyn Lab~~
+    open: Option~usize~
+    lang: Lang
+    handle_key()
+    draw()
+  }
+  class Lab {
+    <<trait>>
+    id() title() summary()
+    design_docs() keys()
+    handle_key() advance() draw()
+  }
+  class LabModel["histsim_core::lab::topic model"]
+  App o-- Lab : menu, Esc, F1, F2
+  Lab <|.. HeritageLab
+  Lab <|.. WarfareLab
+  Lab <|.. OtherLabs["... 6 more labs"]
+  HeritageLab --> LabModel : owns, steps, reads
+```
+
+| File (in `Crates/HistSimLab/src`) | Responsibility                                                                |
+| --------------------------------- | ----------------------------------------------------------------------------- |
+| `main.rs`                         | Terminal setup, optional `[lab] [seed]` arguments, input/draw loop            |
+| `app.rs`                          | Launcher: menu, routing of keys, title bar, width-fitted footer, help overlay |
+| `lab.rs`                          | The `Lab` trait and `PlaceholderLab`                                          |
+| `i18n.rs`                         | `Lang` (English/Japanese) and `Lang::pick`                                    |
+| `widgets.rs`                      | Shared bar and label helpers                                                  |
+| `labs/mod.rs`                     | Lab registry in menu order                                                    |
+| `labs/<topic>`                    | One lab's state wrapper and drawing; text tables for both languages           |
+
+| Core module (`histsim_core::lab`) | Model                                                                                             |
+| --------------------------------- | ------------------------------------------------------------------------------------------------- |
+| `heritage`                        | Phonology, regular sound change, lexicon and gap filling, cuisine copy-mutate, tea-route demo     |
+| `divergence`                      | 24 physical macro-regions, Malthusian and hazard dynamics, Monte Carlo, "why here?" decomposition |
+| `knowledge`                       | Knowledge graph with four components, discovery hazard, channel diffusion, carrier-based loss     |
+| `culture`                         | Practice dials, transmission biases, contamination, support and preference-falsification cascade  |
+| `allocation`                      | Reciprocity, redistribution and market solvers, report bias, dual-track and controlled prices     |
+| `legal`                           | Clause ladders, archetype procedures with veto players, five stocks, enforcement and tension      |
+| `warfare`                         | Cohesion battle resolver with pursuit, supply and command-delay campaign, Fearon bargaining       |
+| `colony`                          | Light-lag messaging, relativistic voyages, charters, autonomy drift, interest-in-transit pricing  |
+
+Lab tests: model unit tests sit next to each core module; headless `TestBackend` tests are in `Crates/HistSimLab/tests/<topic>.rs` (rendering at several sizes, keys, Japanese, determinism).

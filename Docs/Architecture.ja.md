@@ -2,12 +2,13 @@
 
 > 英語版（正）: [Architecture.md](./Architecture.md)。設計: [Design/Overview.ja.md](./Design/Overview.ja.md)
 
-プロトタイプは2つのクレートからなるCargoワークスペースである。
+プロトタイプは3つのクレートからなるCargoワークスペースである。
 
 | クレート       | ディレクトリ         | 責務                                                                                   |
 | -------------- | -------------------- | -------------------------------------------------------------------------------------- |
 | `histsim_core` | `Crates/HistSimCore` | UI非依存のシミュレーション: 体制、統治レンズ、経済、交換プロトコル、AI、1840年シナリオ |
 | `histsim_tui`  | `Crates/HistSimTui`  | 実際の世界地図上のターミナルUI（ratatui + crossterm）。バイナリ名 `histsim`            |
+| `histsim_lab`  | `Crates/HistSimLab`  | 体験ラボ: 設計の側面ごとの小さな遊べる試作。バイナリ名 `histsim-lab`                   |
 
 コアはフロントエンドに依存しないため、将来GUI（egui、Bevyなど）を追加してもシミュレーションには手を入れずに済む。
 
@@ -50,6 +51,7 @@
 
 ```bash
 cargo run --release -p histsim_tui                    # プレイ
+cargo run --release -p histsim_lab -- [lab] [seed]    # 体験ラボ
 cargo test                                             # 全テスト
 cargo run -p histsim_core --example headless_run       # AIのみで150年走らせ、10年ごとに要約を表示
 ```
@@ -66,3 +68,30 @@ cargo run -p histsim_core --example headless_run       # AIのみで150年走ら
 | `ui/format.rs`     | `LensView`: 自政体の数値は全て `Lens::present` を通す |
 | `ui/*_tab.rs` ほか | 各画面部品の描画                                      |
 | `ui/text.rs`       | 固定UI文字列（将来のローカライズ用）                  |
+
+## 体験ラボ
+
+各ラボは設計の1側面を試作する（[Labs/README.ja.md](./Labs/README.ja.md)）。モデルは `histsim_core::lab::<topic>`（UI非依存、単体テスト付き）に、画面は `histsim_lab::labs::<topic>` に置く。このため、ラボのモデルは後でTUIなしで本体シミュレーションへ昇格できる。クラス図は英語版を参照。
+
+| ファイル（`Crates/HistSimLab/src`） | 責務                                                                         |
+| ----------------------------------- | ---------------------------------------------------------------------------- |
+| `main.rs`                           | ターミナルの初期化、任意引数 `[lab] [seed]`、入力／描画ループ                |
+| `app.rs`                            | ランチャー: メニュー、キーの振り分け、タイトル、幅に合わせたフッター、ヘルプ |
+| `lab.rs`                            | `Lab` トレイトと `PlaceholderLab`                                            |
+| `i18n.rs`                           | `Lang`（英語/日本語）と `Lang::pick`                                         |
+| `widgets.rs`                        | 共通のバー・ラベル部品                                                       |
+| `labs/mod.rs`                       | メニュー順のラボ登録                                                         |
+| `labs/<topic>`                      | 各ラボの状態ラッパーと描画、両言語の文言表                                   |
+
+| コアのモジュール（`histsim_core::lab`） | モデル                                                                               |
+| --------------------------------------- | ------------------------------------------------------------------------------------ |
+| `heritage`                              | 音韻、規則的音変化、語彙と語彙の空白の補填、料理の複製と改変、茶の伝来経路           |
+| `divergence`                            | 物理属性のみの24大地域、マルサス的動態とハザード、モンテカルロ、「なぜここか」の分解 |
+| `knowledge`                             | 4成分の知識グラフ、発見ハザード、チャネル拡散、担い手不足による喪失                  |
+| `culture`                               | 慣行ダイヤル、伝達バイアス、浸透、支持と選好偽装のカスケード                         |
+| `allocation`                            | 互酬・再分配・市場ソルバー、報告バイアス、二重価格と統制価格                         |
+| `legal`                                 | 条項の段階、拒否権プレイヤーを伴う原型別手続、5つのストック、執行と緊張              |
+| `warfare`                               | 追撃を伴う凝集力の戦闘解決、補給と命令遅延の作戦、フィアロンの交渉                   |
+| `colony`                                | 光速遅延の通信、相対論的航行、憲章、自治への漂流、輸送中の利子の価格付け             |
+
+ラボのテスト: モデルの単体テストは各コアモジュールの隣に、ヘッドレスの `TestBackend` テストは `Crates/HistSimLab/tests/<topic>.rs` にある（複数サイズでの描画、キー、日本語、決定性）。
