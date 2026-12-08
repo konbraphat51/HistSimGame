@@ -146,6 +146,8 @@ pub struct Diagnosis {
     pub thresholds: (f64, f64),
     /// Settlement range under all effects, if any.
     pub settlement: Option<(f64, f64)>,
+    /// The player's true winning chance today (hidden from both).
+    pub true_chance: f64,
     /// Range with true capabilities and today's power (hidden from both).
     pub true_range: (f64, f64),
     /// Optimism gap: the player's estimate minus the rival's estimate of the player's chance.
@@ -394,6 +396,7 @@ impl Bargaining {
                 estimates[RIVAL] + costs[RIVAL],
             ),
             settlement,
+            true_chance: true_p,
             true_range: (true_p - costs[PLAYER], true_p + costs[RIVAL]),
             optimism_gap: estimates[PLAYER] - estimates[RIVAL],
             cost_total: costs[PLAYER] + costs[RIVAL],

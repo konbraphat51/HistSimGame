@@ -14,6 +14,8 @@ pub const SUPPLY_REACH: f64 = 6.0;
 pub const SCOUT_RANGE: usize = 3;
 /// Node where the player's capital (order source) stands.
 pub const CAPITAL_NODE: usize = 0;
+const SHAKEN_COHESION: f64 = 0.35;
+const SUPPLY_HALT_INITIATIVE: f64 = 0.75;
 
 /// What the player wants the field commander to achieve.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -95,6 +97,10 @@ pub enum Reason {
     Outnumbered,
     /// Starving; the commander used initiative to fall back toward the depot.
     SupplyFallback,
+    /// Cohesion too low to advance; falls back to recover.
+    Shaken,
+    /// Advancing further would leave supply; the commander halts on his own initiative.
+    SupplyHalt,
     /// Contact: standing to fight.
     InContact,
 }
@@ -155,6 +161,8 @@ pub struct Army {
     pub supply: SupplyState,
     /// Whether it moved today.
     pub moved: bool,
+    /// Falling back to supply after starving; lasts until fed again.
+    pub retreating: bool,
 }
 
 impl Army {
@@ -172,6 +180,7 @@ impl Army {
             fortification: 0.0,
             supply: SupplyState::Fed,
             moved: false,
+            retreating: false,
         }
     }
 
@@ -215,11 +224,17 @@ pub struct CampaignEvent {
     pub kind: CampaignEventKind,
 }
 
-/// Distance cost between two nodes: one per node, half for river transport nodes.
+/// Distance cost between two nodes: one per step, half for steps touching the river (water transport).
 pub fn path_cost(nodes: &[Terrain; NODE_COUNT], from: usize, to: usize) -> f64 {
     let (lo, hi) = if from <= to { (from, to) } else { (to, from) };
-    (lo + 1..=hi)
-        .map(|n| if nodes[n] == Terrain::River { 0.5 } else { 1.0 })
+    (lo..hi)
+        .map(|n| {
+            if nodes[n] == Terrain::River || nodes[n + 1] == Terrain::River {
+                0.5
+            } else {
+                1.0
+            }
+        })
         .sum()
 }
 
@@ -241,6 +256,7 @@ pub fn decide(
     report: Option<ContactReport>,
     depot_node: Option<usize>,
     in_contact: bool,
+    supply_ahead: SupplyState,
 ) -> Decision {
     let forward: i8 = if army.side == Side::A { 1 } else { -1 };
     let back = -forward;
@@ -248,10 +264,17 @@ pub fn decide(
     if in_contact {
         return stay(Reason::InContact);
     }
+    let can_fall_back = depot_node.is_some_and(|d| d != army.node);
+    if army.cohesion < SHAKEN_COHESION && can_fall_back {
+        return Decision {
+            step: back,
+            reason: Reason::Shaken,
+        };
+    }
     let Some(intent) = intent else {
         return stay(Reason::NoOrder);
     };
-    let starving_fallback = army.supply == SupplyState::Starving
+    let starving_fallback = (army.supply == SupplyState::Starving || army.retreating)
         && army.initiative >= 0.5
         && intent.kind != IntentKind::WithdrawIfOutnumbered
         && depot_node.is_some_and(|d| d != army.node);
@@ -262,6 +285,25 @@ pub fn decide(
         };
     }
     let ratio = report.map(|r| r.estimated_size / army.size.max(1.0));
+    let decision = decide_by_intent(army, intent, ratio, depot_node, forward);
+    let halts = decision.step == forward
+        && supply_ahead == SupplyState::Starving
+        && army.initiative >= SUPPLY_HALT_INITIATIVE;
+    if halts {
+        return stay(Reason::SupplyHalt);
+    }
+    decision
+}
+
+fn decide_by_intent(
+    army: &Army,
+    intent: Intent,
+    ratio: Option<f64>,
+    depot_node: Option<usize>,
+    forward: i8,
+) -> Decision {
+    let back = -forward;
+    let stay = |reason| Decision { step: 0, reason };
     match intent.kind {
         IntentKind::HoldRiver => hold_river(army),
         IntentKind::Advance => Decision {
@@ -322,6 +364,8 @@ pub struct Campaign {
     pub day: u32,
     /// Order currently held by A's commander.
     pub held_intent: Option<Intent>,
+    /// Day the held order was issued (its age is `day - issued`).
+    pub held_issued_day: Option<u32>,
     /// Orders in transit.
     pub pending: Vec<PendingOrder>,
     /// A's latest sighting of the enemy.
@@ -365,6 +409,7 @@ impl Campaign {
             armies: [Army::new(Side::A, 3, 8_000.0), army_b],
             day: 0,
             held_intent: None,
+            held_issued_day: None,
             pending: Vec::new(),
             report: None,
             last_decision: Decision {
@@ -449,6 +494,7 @@ impl Campaign {
         self.pending.retain(|o| o.arrives_day > day);
         for order in arrived {
             self.held_intent = Some(order.intent);
+            self.held_issued_day = Some(order.issued_day);
             self.log(CampaignEventKind::OrderArrived(order.intent.kind));
         }
     }
@@ -505,6 +551,9 @@ impl Campaign {
             let army = &mut self.armies[side.index()];
             let previous = army.supply;
             army.supply = state;
+            if state == SupplyState::Fed {
+                army.retreating = false;
+            }
             let (men, cohesion) = match state {
                 SupplyState::Fed => (0.0, 0.015),
                 SupplyState::Strained => (0.004, -0.01),
@@ -549,27 +598,18 @@ impl Campaign {
         self.day += 1;
         self.deliver_orders();
         self.update_report();
-        let depot_a = self.nearest_depot(Side::A);
-        let decision = decide(
-            &self.armies[0],
-            self.held_intent,
-            self.report,
-            depot_a,
-            false,
-        );
+        let decision = self.command(Side::A, self.held_intent, self.report);
         let enemy_report = self.enemy_report_of_a();
         let enemy_intent = Intent {
             kind: IntentKind::AdvanceIfEnemyWeak,
             threshold: 1.15,
         };
-        let depot_b = self.nearest_depot(Side::B);
-        let enemy_decision = decide(
-            &self.armies[1],
-            Some(enemy_intent),
-            Some(enemy_report),
-            depot_b,
-            false,
-        );
+        let enemy_decision = self.command(Side::B, Some(enemy_intent), Some(enemy_report));
+        for (side, d) in [(Side::A, decision), (Side::B, enemy_decision)] {
+            if d.reason == Reason::SupplyFallback {
+                self.armies[side.index()].retreating = true;
+            }
+        }
         self.last_decision = decision;
         self.enemy_decision = enemy_decision;
         self.move_army(Side::A, decision.step);
@@ -577,6 +617,25 @@ impl Campaign {
         self.apply_attrition();
         self.capture_depots();
         self.detect_contact();
+    }
+
+    fn command(
+        &self,
+        side: Side,
+        intent: Option<Intent>,
+        report: Option<ContactReport>,
+    ) -> Decision {
+        let army = &self.armies[side.index()];
+        let forward: i64 = if side == Side::A { 1 } else { -1 };
+        let ahead = (army.node as i64 + forward).clamp(0, NODE_COUNT as i64 - 1) as usize;
+        decide(
+            army,
+            intent,
+            report,
+            self.nearest_depot(side),
+            false,
+            self.supply_at(side, ahead),
+        )
     }
 
     fn detect_contact(&mut self) {
@@ -708,6 +767,7 @@ mod tests {
             None,
             c.nearest_depot(Side::A),
             false,
+            SupplyState::Fed,
         );
         assert_eq!(decision.reason, Reason::SupplyFallback);
         assert_eq!(decision.step, -1);
@@ -730,6 +790,7 @@ mod tests {
             Some(report),
             c.nearest_depot(Side::A),
             false,
+            SupplyState::Fed,
         );
         assert_eq!(decision.reason, Reason::Outnumbered);
     }
@@ -748,6 +809,68 @@ mod tests {
         c.apply_battle(&battle);
         assert!(!c.battle_pending);
         assert_ne!(c.armies[0].node, c.armies[1].node);
+    }
+
+    #[test]
+    fn shaken_army_falls_back_to_recover() {
+        let mut c = Campaign::new(8);
+        c.armies[0].cohesion = 0.2;
+        let decision = decide(
+            &c.armies[0],
+            Some(Intent::hold_river()),
+            None,
+            c.nearest_depot(Side::A),
+            false,
+            SupplyState::Fed,
+        );
+        assert_eq!(decision.reason, Reason::Shaken);
+        assert_eq!(decision.step, -1);
+    }
+
+    #[test]
+    fn disciplined_commander_halts_before_leaving_supply() {
+        let mut c = Campaign::new(8);
+        c.armies[0].initiative = 0.9;
+        let advance = Some(Intent {
+            kind: IntentKind::Advance,
+            threshold: 1.0,
+        });
+        let decision = decide(
+            &c.armies[0],
+            advance,
+            None,
+            c.nearest_depot(Side::A),
+            false,
+            SupplyState::Starving,
+        );
+        assert_eq!(decision.reason, Reason::SupplyHalt);
+        c.armies[0].initiative = 0.6;
+        let obedient = decide(
+            &c.armies[0],
+            advance,
+            None,
+            c.nearest_depot(Side::A),
+            false,
+            SupplyState::Starving,
+        );
+        assert_eq!(obedient.step, 1);
+    }
+
+    #[test]
+    fn retreat_continues_until_fed_again() {
+        let mut c = Campaign::new(8);
+        c.armies[0].node = 8;
+        c.armies[0].retreating = true;
+        c.armies[0].supply = SupplyState::Strained;
+        let decision = c.command(
+            Side::A,
+            Some(Intent {
+                kind: IntentKind::Advance,
+                threshold: 1.0,
+            }),
+            None,
+        );
+        assert_eq!(decision.reason, Reason::SupplyFallback);
     }
 
     #[test]
