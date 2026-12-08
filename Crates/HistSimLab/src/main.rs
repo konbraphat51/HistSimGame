@@ -10,12 +10,17 @@ use histsim_lab::app::App;
 const FRAME_BUDGET: Duration = Duration::from_millis(33);
 
 fn main() -> io::Result<()> {
-    // Optional first argument: lab id to open directly, e.g. `histsim-lab heritage`.
+    // Optional arguments: lab id to open directly and a seed, e.g. `histsim-lab heritage 42`.
     let direct = std::env::args().nth(1);
-    let seed = SystemTime::now()
-        .duration_since(UNIX_EPOCH)
-        .map(|d| d.as_nanos() as u64)
-        .unwrap_or(1);
+    let seed = std::env::args()
+        .nth(2)
+        .and_then(|s| s.parse::<u64>().ok())
+        .unwrap_or_else(|| {
+            SystemTime::now()
+                .duration_since(UNIX_EPOCH)
+                .map(|d| d.as_nanos() as u64)
+                .unwrap_or(1)
+        });
     let mut app = App::new(seed);
     if let Some(id) = direct {
         app.open_lab(&id);
