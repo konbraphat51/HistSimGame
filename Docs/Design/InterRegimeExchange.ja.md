@@ -1,6 +1,6 @@
 # 体制間交換
 
-> 設計ドラフト v0.1。英語版（正）: [InterRegimeExchange.md](./InterRegimeExchange.md)。概要: [Overview.ja.md](./Overview.ja.md)
+> 設計ドラフト v0.2。英語版（正）: [InterRegimeExchange.md](./InterRegimeExchange.md)。概要: [Overview.ja.md](./Overview.ja.md)
 
 ## 1. 課題
 
@@ -128,3 +128,17 @@ sequenceDiagram
 
 - 各プレイヤーは自分の評価は正確に、相手の評価は推定値で見る。プロトコルの選択は社会契約であり、チャネルの破棄は評判を損なう。
 - AIは自分の評価関数＋戦略項を最大化し、体制ごとの重みとして体制浸透へのイデオロギー的忌避を持つ。
+
+## 11. 詳細設計との統合
+
+| 拡張                   | 規則                                                                                                                 | 出典                                                          |
+| ---------------------- | -------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------- |
+| 承認                   | 信頼を要するプロトコルは、双方が相手をレベル2以上で承認していることも要件とする                                      | [WarAndDiplomacy.ja.md](./WarAndDiplomacy.ja.md) §11.1        |
+| 封鎖と襲撃             | 封鎖はチャネルの流量を断つイベントである。襲撃は戦争システムが扱う低強度の戦争形態である                             | [WarAndDiplomacy.ja.md](./WarAndDiplomacy.ja.md)              |
+| 受容性                 | 実効的な体制浸透は $\kappa_{eff} = \kappa_p \cdot \chi$ とし、エリートと大衆で別々の受容性 $\chi$ と排外的反発を持つ | [CultureAndReligion.ja.md](./CultureAndReligion.ja.md)        |
+| 移転可能性             | 技術漏洩は各知識ノードの移転可能性 $T_k$ で調整する（成文化された知識は伝わり、暗黙知は人を要する）                  | [Technology.ja.md](./Technology.ja.md)                        |
+| 通貨ゲートと二重価格   | 通貨での決済には硬貨準備 $H$ が必要。経済特区と清算の接面では二重価格が生じる                                        | [Economy.ja.md](./Economy.ja.md) §5.4                         |
+| 言葉は財とともに旅する | すべてのチャネルは言葉と慣行の借用経路でもあり、財の名前はそれを運んだ経路を記録する                                 | [LanguageAndHeritage.ja.md](./LanguageAndHeritage.ja.md) §4.5 |
+| 人間どうしの交渉       | マルチプレイでは、構造化された提案ボードが体制間で条件を翻訳し、約束の台帳を保持する                                 | [Multiplayer.ja.md](./Multiplayer.ja.md)                      |
+| 異星プロトコル         | 接触は段階を踏む: 贈与 → 情報交換 → 台帳 → 市場。物理的な財には輸送中の利子がかかる                                  | [SpaceAndXenology.ja.md](./SpaceAndXenology.ja.md)            |
+| 慎重を要するプロトコル | 植民地的収奪と不平等条約はコンテンツ階層2とし、常に双方の帰結を示す台帳を表示する                                    | [EventsAndNarrative.ja.md](./EventsAndNarrative.ja.md)        |

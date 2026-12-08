@@ -1,6 +1,6 @@
 # Inter-Regime Exchange
 
-> Design draft v0.1. Japanese version: [InterRegimeExchange.ja.md](./InterRegimeExchange.ja.md). Overview: [Overview.md](./Overview.md)
+> Design draft v0.2. Japanese version: [InterRegimeExchange.ja.md](./InterRegimeExchange.ja.md). Overview: [Overview.md](./Overview.md)
 
 ## 1. Problem
 
@@ -128,3 +128,17 @@ sequenceDiagram
 
 - Each player sees exact own valuations and estimated partner valuations. Protocol choice is a social contract; breaking a channel costs reputation.
 - AI maximizes its own valuation plus strategic terms, with ideological aversion to contamination as a regime-specific weight.
+
+## 11. Integration with the Detailed Designs
+
+| Extension                    | Rule                                                                                                                                        | Source                                                  |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------- |
+| Recognition                  | Protocols that require trust also require that each side recognizes the other at level 2 or higher                                          | [WarAndDiplomacy.md](./WarAndDiplomacy.md) §11.1        |
+| Blockade and raid            | A blockade is an event that cuts a channel's flows; Raid is a low-intensity form of war handled by the war system                           | [WarAndDiplomacy.md](./WarAndDiplomacy.md)              |
+| Receptiveness                | Effective contamination is $\kappa_{eff} = \kappa_p \cdot \chi$, with separate elite and mass receptiveness $\chi$ and a nativist backlash  | [CultureAndReligion.md](./CultureAndReligion.md)        |
+| Transferability              | Technology leakage is scaled by the transferability $T_k$ of each knowledge node (codified knowledge travels, tacit knowledge needs people) | [Technology.md](./Technology.md)                        |
+| Currency gate and dual track | Settlement in currency requires a hard-currency reserve $H$; SEZ and clearing interfaces produce dual-track prices                          | [Economy.md](./Economy.md) §5.4                         |
+| Words travel with goods      | Every channel is also a borrowing route for words and practices, so the names of goods record the routes that delivered them                | [LanguageAndHeritage.md](./LanguageAndHeritage.md) §4.5 |
+| Human negotiation            | In multiplayer, a structured proposal board translates terms between regimes and keeps a ledger of promises                                 | [Multiplayer.md](./Multiplayer.md)                      |
+| Xeno-protocols               | Contact follows a ladder: gift → information swap → ledger → market; physical goods carry in-transit interest                               | [SpaceAndXenology.md](./SpaceAndXenology.md)            |
+| Sensitive protocols          | Colonial extraction and unequal treaties are content tier 2 and always show a two-sided consequence ledger                                  | [EventsAndNarrative.md](./EventsAndNarrative.md)        |
