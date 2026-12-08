@@ -1,12 +1,25 @@
 # LONGUE DURÉE — Game Design Overview
 
-> Working title. Design draft v0.1 (2026-12-08). Japanese version: [Overview.ja.md](./Overview.ja.md)
+> Working title. Design draft v0.2 (2026-12-08). Japanese version: [Overview.ja.md](./Overview.ja.md)
 
 ## 1. Pitch
 
 A grand strategy game played on the real Earth — and later on the real Solar System and stellar neighborhood — spanning from the emergence of _Homo sapiens_ (c. 300,000 years ago; Hublin et al., 2017) to interplanetary expansion and competition with extraterrestrial civilizations. The player leads one polity through **economy, culture, war, technology, and law**.
 
 The defining feature: **the polity's regime (band egalitarianism / "primitive communism", tributary empire, feudalism, market capitalism, central planning, ...) changes _how the game is played_** — its verbs, the information the player sees, the currency the player spends to act, the measure of success, the typical crises, and the tempo. All regimes coexist in one world, so they must trade, negotiate and fight across incompatible economic logics. This is handled by an explicit layer of **exchange protocols** (gift, tribute, port of trade, market, clearing, special economic zone, ...).
+
+## 1.1 Design Priority
+
+When goals conflict, decisions follow this order (set by the project owner):
+
+| Rank | Priority                  | Meaning in practice                                                                                                                                     |
+| ---- | ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1    | **Realism**               | Mechanics are derived from real historical, economic and physical processes and published models; no abstract "gamey" resources without a real referent |
+| 2    | **Immersion**             | The player stands where a real decision-maker of that regime and era stood: same information limits, delays, logistics and administrative capacity      |
+| 3    | **Plausibility (納得性)** | Every outcome has a traceable cause the player can inspect ("why?" traces) and accept as believable                                                     |
+| 4    | Entertainment and balance | Pursued only within the limits above; balance comes from situational fitness, not from equalizing regimes                                               |
+
+Consequences: unequal and even hopeless starting positions are acceptable if historical; frustration is mitigated by legibility (causal traces, honest uncertainty, early warnings), never by fake fairness. Every design document contains a "Realism vs. abstraction" section listing where and why it abstracts.
 
 ## 2. Design Pillars
 
