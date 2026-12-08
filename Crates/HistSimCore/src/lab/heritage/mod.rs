@@ -26,7 +26,7 @@ pub const VALLEY_LANGUAGE: usize = 1;
 /// Upper bound on languages, to keep the UI readable.
 pub const MAX_LANGUAGES: usize = 8;
 /// Mean sound-change events per language per generation.
-const CHANGE_RATE: f64 = 0.09;
+const CHANGE_RATE: f64 = 0.05;
 
 const DISTANCE: [[u8; REGION_COUNT]; REGION_COUNT] = [
     [0, 1, 2, 2, 5],
@@ -241,6 +241,11 @@ pub enum LogKind {
     Dish {
         /// Index into the language's dishes.
         dish: usize,
+    },
+    /// A filling was added to the newest maize dish.
+    FillingAdded {
+        /// Filling concept.
+        filling: &'static str,
     },
     /// Nixtamalization adopted (auto = crisis-driven search found it).
     LimeAdopted {

@@ -132,38 +132,20 @@ impl World {
         self.install_dish(idx, dish, Word::compound(parts, generation, None));
     }
 
-    /// Variant of the newest maize dish with one more filling, named after the dish and the filling.
+    /// Adds a filling to the newest maize dish (a practice variant; the name stays).
     pub(crate) fn add_filling(&mut self, idx: usize, filling: &'static str) {
-        let lang = &self.languages[idx];
-        let Some(parent) = lang.dishes.iter().rev().find(|d| d.staple == "maize") else {
+        let generation = self.generation;
+        let lang = &mut self.languages[idx];
+        let Some(dish) = lang.dishes.iter_mut().rev().find(|d| d.staple == "maize") else {
             return;
         };
-        if parent.fillings.contains(&filling) {
+        if dish.fillings.contains(&filling) {
             return;
         }
-        let generation = self.generation;
-        let mut fillings = parent.fillings.clone();
-        fillings.push(filling);
-        let mut ancestry = parent.ancestry.clone();
-        ancestry.push((Ancestry::FillingAdded(filling), generation));
-        let parts = vec![
-            (
-                format!("dish:{}", parent.index),
-                lang.lexicon[&parent.key()].clone(),
-            ),
-            (filling.to_string(), lang.lexicon[filling].clone()),
-        ];
-        let dish = Dish {
-            staple: parent.staple,
-            technique: parent.technique,
-            fillings,
-            treated: parent.treated,
-            born_generation: generation,
-            parent: Some(parent.index),
-            ancestry,
-            index: lang.dishes.len(),
-        };
-        self.install_dish(idx, dish, Word::compound(parts, generation, None));
+        dish.fillings.push(filling);
+        dish.ancestry
+            .push((Ancestry::FillingAdded(filling), generation));
+        self.push_log(idx, LogKind::FillingAdded { filling });
     }
 
     fn install_dish(&mut self, idx: usize, dish: Dish, name: Word) {
