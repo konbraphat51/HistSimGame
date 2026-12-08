@@ -233,6 +233,7 @@ pub fn build_1840(player: PolityId, seed: u64) -> World {
     // Warm-up month so that production and satisfaction figures are populated.
     for id in 0..world.polities.len() {
         world.polities[id].stocks = world.needs(id);
+        world.polities[id].production = world.needs(id);
     }
     world.push_log(
         None,
