@@ -1,0 +1,15 @@
+[package]
+name = "histsim_tui"
+version = "0.1.0"
+edition.workspace = true
+license.workspace = true
+description = "Terminal UI frontend of HistSimGame"
+
+[[bin]]
+name = "histsim"
+path = "src/main.rs"
+
+[dependencies]
+histsim_core = { path = "../HistSimCore" }
+ratatui = "0.30"
+crossterm = "0.29"

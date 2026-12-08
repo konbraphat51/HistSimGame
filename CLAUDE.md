@@ -143,3 +143,18 @@ export default {
 ## Claude Notes
 
 =Claude can freely edit below this line. Use this area to share project knowledge throught different chat sessions. Capture conventions, structure, commands, and gotchas so that agents joining later stay consistent with existing decisions.=
+
+- Project: HistSimGame (working title "LONGUE DURÉE"), a grand strategy game where the regime (band, tributary, feudal, liberal capitalism, central planning, ...) changes the gameplay itself, and different regimes trade through explicit exchange protocols.
+- Design docs live in `Docs/Design/`, each with a `.ja.md` twin; `Overview.md` §12 is the document map (26 docs). `CoreSimulation.md` is the hub that summarizes and links the detailed docs. Code architecture: `Docs/Architecture.md`.
+- Geography rule (owner decision): regions differ only by physical/biological inputs; no regional, cultural or genetic bonuses; which continent leads must vary by seed (`GeographyAndDivergence.md`, Monte Carlo check in §9). Real history enters only via historical bookmarks.
+- Generated culture: from 300 kya all languages, names and cultural artifacts are procedural (`LanguageAndHeritage.md`); names come from a lexicon + regular sound change, never from name tables.
+- Lens extensions go inside the eight existing lens slots, and regime-vector refinements are derived quantities, not new axes (`RegimeSystem.md` §10).
+- Shared Japanese terms: Infrastructural power = インフラ的権力, Era Ledger = 時代台帳, Practice = 慣行, Lineage = 系統, Heritage Codex = 継承の図鑑.
+- Language: Rust (user's choice; native, browser not required). Cargo workspace; crates in `Crates/<UpperCamelCase>/` with snake_case package names (`histsim_core`, `histsim_tui`). Inside `src/`, module files and directories are snake_case because Rust ties them to module names.
+- `histsim_core` must stay UI-agnostic. The frontend is a ratatui TUI (real world map via `canvas::Map`), chosen because it runs in Windows Terminal and can be verified headlessly with `TestBackend`.
+- Design priority (owner decision): realism > immersion > plausibility (traceable causes) > entertainment/balance. Avoid gamey abstractions without a real referent; every design doc has a "Realism vs. abstraction" section.
+- Key terms: Regime vector / Archetype / Governance Lens (verbs, InfoMode, agency currency) / Exchange Protocol / Trade policy as gateway / contamination / leakage / de jure vs de facto tension.
+- Balancing aid: `cargo run -p histsim_core --example headless_run` prints decade summaries of an AI-only run.
+- Markdown is formatted with `pnpm dlx prettier@3 --write "**/*.md"`; Rust with `cargo fmt`.
+- Experience labs (`Crates/HistSimLab`, binary `histsim-lab [lab] [seed]`): one playable prototype per design aspect. Model in `histsim_core::lab::<topic>` (UI-agnostic), screen in `histsim_lab::labs::<topic>`, headless tests in `Crates/HistSimLab/tests/<topic>.rs`, guide in `Docs/Labs/<Topic>.md` + `.ja.md` (index: `Docs/Labs/README.md`). All lab strings go through `Lang::pick(en, ja)`; the launcher reserves Esc/F1/F2 and fits the footer to the width, so order `Lab::keys` by importance.
+- In headless tests, render through `tests/common.rs` (`render` skips the padding cell after wide characters, so Japanese assertions work).

@@ -1,0 +1,8 @@
+[package]
+name = "histsim_core"
+version = "0.1.0"
+edition.workspace = true
+license.workspace = true
+description = "UI-agnostic simulation core of HistSimGame: regimes, lenses, exchange protocols"
+
+[dependencies]
