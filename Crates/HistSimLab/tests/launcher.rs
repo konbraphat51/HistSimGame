@@ -48,3 +48,20 @@ fn q_quits_from_menu() {
     press(&mut app, KeyCode::Char('q'));
     assert!(app.should_quit);
 }
+
+#[test]
+fn footer_keeps_help_and_menu_keys_at_narrow_width() {
+    let pinned = [("F1", "all keys"), ("Esc", "menu")];
+    let keys = [
+        ("Space", "step"),
+        ("Enter", "confirm"),
+        ("Tab", "view"),
+        ("w", "why"),
+    ];
+    let fitted = histsim_lab::app::fit_footer_keys(&keys, &pinned, 40);
+    assert_eq!(fitted.last(), Some(&("Esc", "menu")));
+    assert!(fitted.contains(&("F1", "all keys")));
+    assert!(fitted.len() < keys.len() + pinned.len());
+    let wide = histsim_lab::app::fit_footer_keys(&keys, &pinned, 200);
+    assert_eq!(wide.len(), keys.len() + pinned.len());
+}

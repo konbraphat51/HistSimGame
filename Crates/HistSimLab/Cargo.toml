@@ -10,9 +10,8 @@ name = "histsim-lab"
 path = "src/main.rs"
 
 [dependencies]
+unicode-width = "0.2"
 histsim_core = { path = "../HistSimCore" }
 ratatui = "0.30"
 crossterm = "0.29"
 
-[dev-dependencies]
-unicode-width = "0.2"

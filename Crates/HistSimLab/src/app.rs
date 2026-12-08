@@ -132,9 +132,11 @@ impl App {
                 let lab = &self.labs[index];
                 self.draw_bar(frame, title, lab.title(lang));
                 lab.draw(frame, body, lang);
-                let keys = lab.keys(lang);
-                let mut footer_keys: Vec<(&str, &str)> = keys.iter().take(6).copied().collect();
-                footer_keys.push(("Esc", lang.pick("menu", "メニュー")));
+                let pinned = [
+                    ("F1", lang.pick("all keys", "全キー")),
+                    ("Esc", lang.pick("menu", "メニュー")),
+                ];
+                let footer_keys = fit_footer_keys(&lab.keys(lang), &pinned, footer.width);
                 self.draw_footer(frame, footer, &footer_keys);
                 if self.show_help {
                     self.draw_help(frame, body, lab.as_ref());
@@ -169,6 +171,7 @@ impl App {
     }
 
     fn draw_footer(&self, frame: &mut Frame, area: Rect, keys: &[(&str, &str)]) {
+        // Rendering must match footer_entry_width so that fitting is exact.
         let mut spans = Vec::new();
         for (key, action) in keys {
             spans.push(Span::styled(
@@ -262,4 +265,31 @@ pub fn centered(area: Rect, percent_x: u16, percent_y: u16) -> Rect {
     ])
     .areas(middle);
     center
+}
+
+/// Display width of one footer entry as drawn by `draw_footer`.
+fn footer_entry_width(key: &str, action: &str) -> usize {
+    use unicode_width::UnicodeWidthStr;
+    key.width() + action.width() + 5
+}
+
+/// Picks lab keys in priority order while they fit in `width`, then appends the pinned keys.
+pub fn fit_footer_keys<'a>(
+    keys: &[(&'a str, &'a str)],
+    pinned: &[(&'a str, &'a str)],
+    width: u16,
+) -> Vec<(&'a str, &'a str)> {
+    let mut budget = usize::from(width)
+        .saturating_sub(pinned.iter().map(|(k, a)| footer_entry_width(k, a)).sum());
+    let mut fitted = Vec::new();
+    for &(key, action) in keys {
+        let needed = footer_entry_width(key, action);
+        if needed > budget {
+            break;
+        }
+        budget -= needed;
+        fitted.push((key, action));
+    }
+    fitted.extend_from_slice(pinned);
+    fitted
 }
