@@ -79,12 +79,10 @@ impl App {
             KeyCode::Up | KeyCode::Char('k') => self.selected = (self.selected + count - 1) % count,
             KeyCode::Down | KeyCode::Char('j') => self.selected = (self.selected + 1) % count,
             KeyCode::Enter => self.open = Some(self.selected),
-            KeyCode::Char(c @ '1'..='9') => {
-                let index = c as usize - '1' as usize;
-                if index < count {
-                    self.selected = index;
-                    self.open = Some(index);
-                }
+            KeyCode::Char(c) if index_of_menu_shortcut(c).is_some_and(|i| i < count) => {
+                let index = index_of_menu_shortcut(c).unwrap_or_default();
+                self.selected = index;
+                self.open = Some(index);
             }
             KeyCode::Char('q') | KeyCode::Esc => self.should_quit = true,
             _ => {}
@@ -122,7 +120,10 @@ impl App {
                     frame,
                     footer,
                     &[
-                        (lang.pick("↑↓/1-9", "↑↓/1-9"), lang.pick("choose", "選択")),
+                        (
+                            lang.pick("↑↓/1-9/a-c", "↑↓/1-9/a-c"),
+                            lang.pick("choose", "選択"),
+                        ),
                         ("Enter", lang.pick("open", "開く")),
                         ("q", lang.pick("quit", "終了")),
                     ],
@@ -192,7 +193,7 @@ impl App {
             .map(|(i, lab)| {
                 ListItem::new(vec![
                     Line::from(Span::styled(
-                        format!("{}. {}", i + 1, lab.title(lang)),
+                        format!("{}. {}", menu_shortcut(i), lab.title(lang)),
                         Style::new().add_modifier(Modifier::BOLD),
                     )),
                     Line::from(Span::raw(format!("   {}", lab.summary(lang)))),
@@ -268,6 +269,22 @@ pub fn centered(area: Rect, percent_x: u16, percent_y: u16) -> Rect {
 }
 
 /// Display width of one footer entry as drawn by `draw_footer`.
+/// Menu quick key for the lab at `index`: `1`–`9`, then `a`, `b`, `c`, ... (skipping the menu's own `j`, `k`, `q`).
+pub fn menu_shortcut(index: usize) -> char {
+    if index < 9 {
+        return char::from(b'1' + index as u8);
+    }
+    ('a'..='z')
+        .filter(|c| !matches!(c, 'j' | 'k' | 'q'))
+        .nth(index - 9)
+        .unwrap_or('?')
+}
+
+/// Inverse of [`menu_shortcut`].
+pub fn index_of_menu_shortcut(c: char) -> Option<usize> {
+    (0..32).find(|&i| menu_shortcut(i) == c)
+}
+
 fn footer_entry_width(key: &str, action: &str) -> usize {
     use unicode_width::UnicodeWidthStr;
     key.width() + action.width() + 5

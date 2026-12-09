@@ -4,9 +4,13 @@ pub mod allocation;
 pub mod colony;
 pub mod culture;
 pub mod divergence;
+pub mod encounter;
+pub mod firm;
+pub mod gateway;
 pub mod heritage;
 pub mod knowledge;
 pub mod legal;
+pub mod regimes;
 pub mod warfare;
 
 use crate::lab::Lab;
@@ -22,5 +26,9 @@ pub fn all(seed: u64) -> Vec<Box<dyn Lab>> {
         legal::create(seed),
         warfare::create(seed),
         colony::create(seed),
+        firm::create(seed),
+        gateway::create(seed),
+        encounter::create(seed),
+        regimes::create(seed),
     ]
 }

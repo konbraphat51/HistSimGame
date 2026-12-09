@@ -11,7 +11,7 @@ fn menu_lists_every_lab() {
     let app = App::new(1);
     let screen = render(&app, 120, 40);
     assert!(screen.contains("HistSimGame Labs"));
-    assert_eq!(app.labs.len(), 8);
+    assert_eq!(app.labs.len(), 12);
     for lab in &app.labs {
         assert!(screen.contains(lab.title(app.lang)), "missing {}", lab.id());
     }
@@ -21,7 +21,10 @@ fn menu_lists_every_lab() {
 fn every_lab_opens_renders_and_returns() {
     let mut app = App::new(2);
     for index in 0..app.labs.len() {
-        press(&mut app, KeyCode::Char(char::from(b'1' + index as u8)));
+        press(
+            &mut app,
+            KeyCode::Char(histsim_lab::app::menu_shortcut(index)),
+        );
         assert_eq!(app.open, Some(index));
         for (w, h) in [(120, 40), (80, 24)] {
             render(&app, w, h);
