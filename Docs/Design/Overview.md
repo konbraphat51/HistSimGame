@@ -124,32 +124,34 @@ flowchart LR
 
 ## 12. Document Map
 
-| Document                                                 | Content                                                                    |
-| -------------------------------------------------------- | -------------------------------------------------------------------------- |
-| **Foundations**                                          |                                                                            |
-| [RegimeSystem.md](./RegimeSystem.md)                     | Regime space, Governance Lenses, transitions                               |
-| [ArchetypeCatalog.md](./ArchetypeCatalog.md)             | Every regime archetype and its lens in detail                              |
-| [InterRegimeExchange.md](./InterRegimeExchange.md)       | Exchange protocols between different economic systems                      |
-| [CoreSimulation.md](./CoreSimulation.md)                 | Conceptual architecture of the shared simulation                           |
-| **World and society**                                    |                                                                            |
-| [Economy.md](./Economy.md)                               | Goods, allocation solvers, money, fiscal systems, labor, crises            |
-| [MapAndPopulation.md](./MapAndPopulation.md)             | Map grid, physical layers, carrying capacity, migration, epidemics         |
-| [GeographyAndDivergence.md](./GeographyAndDivergence.md) | Why regions get ahead and fall behind; no built-in winners                 |
-| [LanguageAndHeritage.md](./LanguageAndHeritage.md)       | Generative languages and cultural artifacts, domestication, Heritage Codex |
-| [CultureAndReligion.md](./CultureAndReligion.md)         | Identity, religion, ideology, legitimacy, propaganda and media             |
-| [Technology.md](./Technology.md)                         | Knowledge graph, discovery, diffusion and loss of technology               |
-| [LegalCode.md](./LegalCode.md)                           | Laws, legal procedure and the de jure / de facto gap                       |
-| [WarAndDiplomacy.md](./WarAndDiplomacy.md)               | Military organization, logistics, combat, diplomacy, international orders  |
-| [ArtificialIntelligence.md](./ArtificialIntelligence.md) | Decision-making of non-player polities                                     |
-| **Time and scope**                                       |                                                                            |
-| [EraProgression.md](./EraProgression.md)                 | Eras, time resolution, map level of detail                                 |
-| [EraDetails.md](./EraDetails.md)                         | Era-by-era content                                                         |
-| [SpaceAndXenology.md](./SpaceAndXenology.md)             | Space era and extraterrestrial civilizations                               |
-| **Player experience**                                    |                                                                            |
-| [UserInterface.md](./UserInterface.md)                   | Screens, lens-specific UI, "why?" traces                                   |
-| [EventsAndNarrative.md](./EventsAndNarrative.md)         | Events, chronicle and narrative                                            |
-| [ProgressionAndBalance.md](./ProgressionAndBalance.md)   | Goals, Era Ledger, difficulty, calibration and balance                     |
-| [PresentationDirection.md](./PresentationDirection.md)   | Visual, audio and cultural representation direction                        |
-| [Multiplayer.md](./Multiplayer.md)                       | Multiplayer modes and asymmetric interdependence                           |
-| [EvaluationPlan.md](./EvaluationPlan.md)                 | Player-experience research and validation plan                             |
-| [References.md](./References.md)                         | Bibliography                                                               |
+| Document                                                 | Content                                                                                     |
+| -------------------------------------------------------- | ------------------------------------------------------------------------------------------- |
+| **Foundations**                                          |                                                                                             |
+| [RegimeSystem.md](./RegimeSystem.md)                     | Regime space, Governance Lenses, transitions                                                |
+| [ArchetypeCatalog.md](./ArchetypeCatalog.md)             | Every regime archetype and its lens in detail                                               |
+| [InterRegimeExchange.md](./InterRegimeExchange.md)       | Exchange protocols between different economic systems                                       |
+| [StagesAndSystems.md](./StagesAndSystems.md)             | Capability stages, every system's experience capsule and exchange profile, exchange classes |
+| [PlayableFirms.md](./PlayableFirms.md)                   | Companies as a playable actor kind: forms, host-regime experience, firm–state exchange      |
+| [CoreSimulation.md](./CoreSimulation.md)                 | Conceptual architecture of the shared simulation                                            |
+| **World and society**                                    |                                                                                             |
+| [Economy.md](./Economy.md)                               | Goods, allocation solvers, money, fiscal systems, labor, crises                             |
+| [MapAndPopulation.md](./MapAndPopulation.md)             | Map grid, physical layers, carrying capacity, migration, epidemics                          |
+| [GeographyAndDivergence.md](./GeographyAndDivergence.md) | Why regions get ahead and fall behind; no built-in winners                                  |
+| [LanguageAndHeritage.md](./LanguageAndHeritage.md)       | Generative languages and cultural artifacts, domestication, Heritage Codex                  |
+| [CultureAndReligion.md](./CultureAndReligion.md)         | Identity, religion, ideology, legitimacy, propaganda and media                              |
+| [Technology.md](./Technology.md)                         | Knowledge graph, discovery, diffusion and loss of technology                                |
+| [LegalCode.md](./LegalCode.md)                           | Laws, legal procedure and the de jure / de facto gap                                        |
+| [WarAndDiplomacy.md](./WarAndDiplomacy.md)               | Military organization, logistics, combat, diplomacy, international orders                   |
+| [ArtificialIntelligence.md](./ArtificialIntelligence.md) | Decision-making of non-player polities                                                      |
+| **Time and scope**                                       |                                                                                             |
+| [EraProgression.md](./EraProgression.md)                 | Eras, time resolution, map level of detail                                                  |
+| [EraDetails.md](./EraDetails.md)                         | Era-by-era content                                                                          |
+| [SpaceAndXenology.md](./SpaceAndXenology.md)             | Space era and extraterrestrial civilizations                                                |
+| **Player experience**                                    |                                                                                             |
+| [UserInterface.md](./UserInterface.md)                   | Screens, lens-specific UI, "why?" traces                                                    |
+| [EventsAndNarrative.md](./EventsAndNarrative.md)         | Events, chronicle and narrative                                                             |
+| [ProgressionAndBalance.md](./ProgressionAndBalance.md)   | Goals, Era Ledger, difficulty, calibration and balance                                      |
+| [PresentationDirection.md](./PresentationDirection.md)   | Visual, audio and cultural representation direction                                         |
+| [Multiplayer.md](./Multiplayer.md)                       | Multiplayer modes and asymmetric interdependence                                            |
+| [EvaluationPlan.md](./EvaluationPlan.md)                 | Player-experience research and validation plan                                              |
+| [References.md](./References.md)                         | Bibliography                                                                                |

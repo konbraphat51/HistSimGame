@@ -130,6 +130,8 @@ flowchart LR
 | [RegimeSystem.ja.md](./RegimeSystem.ja.md)                     | 体制空間、統治レンズ、体制転換                                       |
 | [ArchetypeCatalog.ja.md](./ArchetypeCatalog.ja.md)             | 全アーキタイプとそのレンズの詳細                                     |
 | [InterRegimeExchange.ja.md](./InterRegimeExchange.ja.md)       | 異なる経済体系間の交換プロトコル                                     |
+| [StagesAndSystems.ja.md](./StagesAndSystems.ja.md)             | 能力段階、全体制の体験カプセルと交換プロファイル、評価クラス間の交換 |
+| [PlayableFirms.ja.md](./PlayableFirms.ja.md)                   | プレイアブルな企業: 企業形態、ホスト体制ごとの体験、企業と国家の交換 |
 | [CoreSimulation.ja.md](./CoreSimulation.ja.md)                 | 共通シミュレーションの概念アーキテクチャ                             |
 | **世界と社会**                                                 |                                                                      |
 | [Economy.ja.md](./Economy.ja.md)                               | 財、配分ソルバー、貨幣、財政、労働、危機                             |

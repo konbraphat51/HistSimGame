@@ -145,7 +145,7 @@ export default {
 =Claude can freely edit below this line. Use this area to share project knowledge throught different chat sessions. Capture conventions, structure, commands, and gotchas so that agents joining later stay consistent with existing decisions.=
 
 - Project: HistSimGame (working title "LONGUE DURÉE"), a grand strategy game where the regime (band, tributary, feudal, liberal capitalism, central planning, ...) changes the gameplay itself, and different regimes trade through explicit exchange protocols.
-- Design docs live in `Docs/Design/`, each with a `.ja.md` twin; `Overview.md` §12 is the document map (26 docs). `CoreSimulation.md` is the hub that summarizes and links the detailed docs. Code architecture: `Docs/Architecture.md`.
+- Design docs live in `Docs/Design/`, each with a `.ja.md` twin; `Overview.md` §12 is the document map (28 docs). `CoreSimulation.md` is the hub that summarizes and links the detailed docs. Code architecture: `Docs/Architecture.md`.
 - Geography rule (owner decision): regions differ only by physical/biological inputs; no regional, cultural or genetic bonuses; which continent leads must vary by seed (`GeographyAndDivergence.md`, Monte Carlo check in §9). Real history enters only via historical bookmarks.
 - Generated culture: from 300 kya all languages, names and cultural artifacts are procedural (`LanguageAndHeritage.md`); names come from a lexicon + regular sound change, never from name tables.
 - Lens extensions go inside the eight existing lens slots, and regime-vector refinements are derived quantities, not new axes (`RegimeSystem.md` §10).
@@ -158,3 +158,5 @@ export default {
 - Markdown is formatted with `pnpm dlx prettier@3 --write "**/*.md"`; Rust with `cargo fmt`.
 - Experience labs (`Crates/HistSimLab`, binary `histsim-lab [lab] [seed]`): one playable prototype per design aspect. Model in `histsim_core::lab::<topic>` (UI-agnostic), screen in `histsim_lab::labs::<topic>`, headless tests in `Crates/HistSimLab/tests/<topic>.rs`, guide in `Docs/Labs/<Topic>.md` + `.ja.md` (index: `Docs/Labs/README.md`). All lab strings go through `Lang::pick(en, ja)`; the launcher reserves Esc/F1/F2 and fits the footer to the width, so order `Lab::keys` by importance.
 - In headless tests, render through `tests/common.rs` (`render` skips the padding cell after wide characters, so Japanese assertions work).
+- Enumerating regimes (`StagesAndSystems.md`): capability stage (bands C0–C8, computed from four tracks) is separate from social system. New entries are tiered as archetype / variant (verb pack on a parent lens) / stratum / overlay; exchange between unlike systems is reasoned through six valuation classes (N, P, A, R, M, X).
+- Firms are a second playable actor kind, the Organization (`PlayableFirms.md`): same eight lens slots and five stocks, the player is a "house" (control group + capital), and the host regime's class decides the firm's verbs. Only great firms are simulated as actors.

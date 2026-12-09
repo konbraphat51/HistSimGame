@@ -57,6 +57,6 @@ pnpm dlx prettier@3 --write "**/*.md"               # format Markdown
 
 ## Documents
 
-- Design: [Docs/Design/](./Docs/Design/). Start with [Overview.md](./Docs/Design/Overview.md); its §12 lists all 26 design documents (regimes, exchange, economy, map, geography, language and heritage, culture, technology, law, war, AI, eras, space, UI, events, progression, presentation, multiplayer, evaluation, references)
+- Design: [Docs/Design/](./Docs/Design/). Start with [Overview.md](./Docs/Design/Overview.md); its §12 lists all 28 design documents (regimes, exchange, economy, map, geography, language and heritage, culture, technology, law, war, AI, eras, space, UI, events, progression, presentation, multiplayer, evaluation, references)
 - Experience labs: [Docs/Labs/README.md](./Docs/Labs/README.md). Five-minute playable prototypes of eight design aspects (language and heritage, geography and divergence, technology, culture and religion, economy, law and agency, war and bargaining, space colony) with play guides
 - Code architecture: [Docs/Architecture.md](./Docs/Architecture.md)

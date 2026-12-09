@@ -754,3 +754,67 @@
 - Tipler, F. J. (1980). Extraterrestrial intelligent beings do not exist. _Quarterly Journal of the Royal Astronomical Society_, 21, 267–281.
 - Ward, P. D., & Brownlee, D. (2000). _Rare Earth_. Copernicus.
 - Zeitlin, C., et al. (2013). Measurements of energetic particle radiation in transit to Mars on the Mars Science Laboratory. _Science_, 340, 1080–1084.
+
+## Stages, Systems and Firms
+
+Added with [StagesAndSystems.md](./StagesAndSystems.md) and [PlayableFirms.md](./PlayableFirms.md).
+
+- Abramitzky, R. (2018). _The Mystery of the Kibbutz: Egalitarian Principles in a Capitalist World_. Princeton University Press.
+- Akerlof, G. A. (1982). Labor contracts as partial gift exchange. _Quarterly Journal of Economics_, 97(4), 543–569.
+- Ames, K. M. (1994). The Northwest Coast: Complex hunter-gatherers, ecology, and social evolution. _Annual Review of Anthropology_, 23, 209–229.
+- Arendt, H. (1951). _The Origins of Totalitarianism_. Harcourt, Brace.
+- Berle, A. A., & Means, G. C. (1932). _The Modern Corporation and Private Property_. Macmillan.
+- Bostrom, N. (2014). _Superintelligence: Paths, Dangers, Strategies_. Oxford University Press.
+- Christensen, C. M. (1997). _The Innovator's Dilemma_. Harvard Business School Press.
+- Coase, R. H. (1937). The nature of the firm. _Economica_, 4(16), 386–405.
+- Crone, P. (1980). _Slaves on Horses: The Evolution of the Islamic Polity_. Cambridge University Press.
+- Curtin, P. D. (1990). _The Rise and Fall of the Plantation Complex_. Cambridge University Press.
+- Daepp, M. I. G., Hamilton, M. J., West, G. B., & Bettencourt, L. M. A. (2015). The mortality of companies. _Journal of the Royal Society Interface_, 12(106), 20150120.
+- Daly, H. E. (1977). _Steady-State Economics_. W. H. Freeman.
+- de Roover, R. (1963). _The Rise and Decline of the Medici Bank, 1397–1494_. Harvard University Press.
+- Dolgoff, S. (Ed.). (1974). _The Anarchist Collectives: Workers' Self-Management in the Spanish Revolution, 1936–1939_. Free Life Editions.
+- Dumont, L. (1970). _Homo Hierarchicus: The Caste System and Its Implications_. University of Chicago Press.
+- Dunning, J. H. (1988). The eclectic paradigm of international production: A restatement and some possible extensions. _Journal of International Business Studies_, 19(1), 1–31.
+- Eaton, J., & Gersovitz, M. (1981). Debt with potential repudiation: Theoretical and empirical analysis. _Review of Economic Studies_, 48(2), 289–309.
+- Eisenstadt, S. N. (1963). _The Political Systems of Empires_. Free Press.
+- Evans-Pritchard, E. E. (1940). _The Nuer_. Clarendon Press.
+- Finer, S. E. (1962). _The Man on Horseback: The Role of the Military in Politics_. Pall Mall Press.
+- Finley, M. I. (1980). _Ancient Slavery and Modern Ideology_. Chatto & Windus.
+- Fredrickson, G. M. (1981). _White Supremacy: A Comparative Study in American and South African History_. Oxford University Press.
+- Gambetta, D. (1993). _The Sicilian Mafia: The Business of Private Protection_. Harvard University Press.
+- Geertz, C. (1980). _Negara: The Theatre State in Nineteenth-Century Bali_. Princeton University Press.
+- Gelderblom, O., de Jong, A., & Jonker, J. (2013). The formative years of the modern corporation: The Dutch East India Company VOC, 1602–1623. _Journal of Economic History_, 73(4), 1050–1076.
+- Goody, J. (1986). _The Logic of Writing and the Organization of Society_. Cambridge University Press.
+- Hale, H. E. (2015). _Patronal Politics: Eurasian Regime Dynamics in Comparative Perspective_. Cambridge University Press.
+- Hanson, R. (2016). _The Age of Em: Work, Love, and Life when Robots Rule the Earth_. Oxford University Press.
+- Hatton, T. J., & Williamson, J. G. (1998). _The Age of Mass Migration: Causes and Economic Impact_. Oxford University Press.
+- Johnson, A. W., & Earle, T. (2000). _The Evolution of Human Societies: From Foraging Group to Agrarian State_ (2nd ed.). Stanford University Press.
+- Khanna, T., & Yafeh, Y. (2007). Business groups in emerging markets: Paragons or parasites? _Journal of Economic Literature_, 45(2), 331–372.
+- Klein, B., & Leffler, K. B. (1981). The role of market forces in assuring contractual performance. _Journal of Political Economy_, 89(4), 615–641.
+- Lane, F. C. (1958). Economic consequences of organized violence. _Journal of Economic History_, 18(4), 401–417.
+- Lau, L. J., Qian, Y., & Roland, G. (2000). Reform without losers: An interpretation of China's dual-track approach to transition. _Journal of Political Economy_, 108(1), 120–143.
+- Levitsky, S., & Way, L. A. (2010). _Competitive Authoritarianism: Hybrid Regimes after the Cold War_. Cambridge University Press.
+- Lévi-Strauss, C. (1949). _Les Structures élémentaires de la parenté_. Presses Universitaires de France.
+- Lindblom, C. E. (1977). _Politics and Markets: The World's Political-Economic Systems_. Basic Books.
+- Malmendier, U. (2009). Law and finance "at the origin". _Journal of Economic Literature_, 47(4), 1076–1108.
+- Milward, A. S. (1977). _War, Economy and Society, 1939–1945_. University of California Press.
+- Naughton, B. (2007). _The Chinese Economy: Transitions and Growth_. MIT Press.
+- North, D. C., Wallis, J. J., & Weingast, B. R. (2009). _Violence and Social Orders_. Cambridge University Press.
+- Nunn, N. (2008). The long-term effects of Africa's slave trades. _Quarterly Journal of Economics_, 123(1), 139–176.
+- Olson, M. (1993). Dictatorship, democracy, and development. _American Political Science Review_, 87(3), 567–576.
+- Paxton, R. O. (2004). _The Anatomy of Fascism_. Knopf.
+- Penrose, E. T. (1959). _The Theory of the Growth of the Firm_. Basil Blackwell.
+- Price, R. (Ed.). (1973). _Maroon Societies: Rebel Slave Communities in the Americas_. Anchor Press.
+- Reno, W. (1998). _Warlord Politics and African States_. Lynne Rienner.
+- Rochet, J.-C., & Tirole, J. (2003). Platform competition in two-sided markets. _Journal of the European Economic Association_, 1(4), 990–1029.
+- Sahlins, M. D. (1961). The segmentary lineage: An organization of predatory expansion. _American Anthropologist_, 63(2), 322–345.
+- Stigler, G. J. (1971). The theory of economic regulation. _Bell Journal of Economics and Management Science_, 2(1), 3–21.
+- Testart, A. (1982). The significance of food storage among hunter-gatherers. _Current Anthropology_, 23(5), 523–537.
+- Tomz, M. (2007). _Reputation and International Cooperation: Sovereign Debt across Three Centuries_. Princeton University Press.
+- Veracini, L. (2010). _Settler Colonialism: A Theoretical Overview_. Palgrave Macmillan.
+- Vernon, R. (1971). _Sovereignty at Bay: The Multinational Spread of U.S. Enterprises_. Basic Books.
+- Wengrow, D., & Graeber, D. (2015). Farewell to the "childhood of man": Ritual, seasonality, and the origins of inequality. _Journal of the Royal Anthropological Institute_, 21(3), 597–619.
+- White, L. A. (1943). Energy and the evolution of culture. _American Anthropologist_, 45(3), 335–356.
+- Wolters, O. W. (1982). _History, Culture, and Region in Southeast Asian Perspectives_. Institute of Southeast Asian Studies.
+- Woodburn, J. (1982). Egalitarian societies. _Man_, 17(3), 431–451.
+- Zuboff, S. (2019). _The Age of Surveillance Capitalism_. PublicAffairs.

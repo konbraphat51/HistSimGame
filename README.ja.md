@@ -57,6 +57,6 @@ pnpm dlx prettier@3 --write "**/*.md"               # Markdownの整形
 
 ## ドキュメント
 
-- 設計: [Docs/Design/](./Docs/Design/)。まず [Overview.ja.md](./Docs/Design/Overview.ja.md) を読む。その §12 に全26本の設計書（体制、交換、経済、地図、地理、言語と文化遺産、文化、技術、法、戦争、AI、時代、宇宙、UI、イベント、進行、表現、マルチプレイ、評価、参考文献）の一覧がある
+- 設計: [Docs/Design/](./Docs/Design/)。まず [Overview.ja.md](./Docs/Design/Overview.ja.md) を読む。その §12 に全28本の設計書（体制、交換、経済、地図、地理、言語と文化遺産、文化、技術、法、戦争、AI、時代、宇宙、UI、イベント、進行、表現、マルチプレイ、評価、参考文献）の一覧がある
 - 体験ラボ: [Docs/Labs/README.ja.md](./Docs/Labs/README.ja.md)。設計の8側面（言語と継承、地理と分岐、技術、文化と宗教、経済、法と統治能力、戦争と交渉、宇宙植民地）をそれぞれ約5分で体験できる試作と、その遊び方ガイド
 - コード構成: [Docs/Architecture.ja.md](./Docs/Architecture.ja.md)
