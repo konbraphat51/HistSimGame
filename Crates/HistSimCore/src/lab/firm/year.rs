@@ -256,7 +256,7 @@ impl FirmSim {
                 });
             }
         } else {
-            self.drift(Stock::Control, -0.05);
+            self.drift(Stock::Control, -0.08);
         }
         self.dev.accepted = false;
         self.drift_reputation(profit > 0.0);
@@ -268,7 +268,11 @@ impl FirmSim {
         };
         self.risks.push((Risk::MinistryLetsFail, fail_p));
         let credit_limit = 20.0 + 60.0 * self.level(Stock::Control);
-        if self.dev.misses >= 2 || self.cash < -credit_limit || s.ministry_u < fail_p {
+        if self.dev.misses >= 2
+            || self.level(Stock::Control) <= 0.05
+            || self.cash < -credit_limit
+            || s.ministry_u < fail_p
+        {
             return Some(EndCause::Merged);
         }
         None

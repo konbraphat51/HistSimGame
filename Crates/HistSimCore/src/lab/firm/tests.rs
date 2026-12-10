@@ -146,3 +146,25 @@ fn performing_a_verb_spends_stocks_and_applies_effects() {
     assert_eq!(sim.capacity(), START_CAPACITY + 25.0);
     assert_eq!(sim.perform(Verb::InvestCapacity), Err(Blocked::Already));
 }
+
+#[test]
+fn refusing_every_export_target_loses_the_ministry() {
+    let mut sim = FirmSim::new(3, Host::Developmental);
+    for _ in 0..20 {
+        if !sim.is_alive() {
+            break;
+        }
+        sim.end_year();
+    }
+    assert_eq!(sim.ended().map(|e| e.0), Some(EndCause::Merged));
+}
+
+#[test]
+fn planning_dismisses_after_two_years_below_95_percent() {
+    let mut sim = FirmSim::new(11, Host::Planning);
+    sim.plan.target = 400.0;
+    sim.end_year();
+    assert!(sim.is_alive());
+    sim.end_year();
+    assert_eq!(sim.ended().map(|e| e.0), Some(EndCause::Dismissed));
+}
