@@ -131,6 +131,19 @@ pub struct PatronalSim {
     rng: RngSplitMix,
 }
 
+/// Reasons for the clients' doubt about the patron's survival.
+#[derive(Clone, Copy, Debug)]
+pub struct BeliefCauses {
+    /// Belief lost to the patron's age over 60.
+    pub age: f64,
+    /// Belief lost because the term end is near (lame duck).
+    pub lame_duck: f64,
+    /// Belief lost to a poll under 50 %.
+    pub poll: f64,
+    /// Multiplier from clients who already defected.
+    pub contagion: f64,
+}
+
 /// Rent-expectation inputs of a client's loyalty, exposed for the breakdown on screen.
 #[derive(Clone, Copy, Debug)]
 pub struct LoyaltyBreakdown {
@@ -223,19 +236,23 @@ impl PatronalSim {
 
     /// Clients' belief that the patron is still in charge later, from age, term, poll and defections so far.
     pub fn survival_belief(&self) -> f64 {
-        self.base_belief() * (1.0 - CONTAGION * self.defected_count() as f64 / CLIENTS as f64)
+        self.base_belief() * self.belief_causes().contagion
     }
 
     fn base_belief(&self) -> f64 {
-        let age = AGE_PENALTY * f64::from(self.age.saturating_sub(60));
+        let c = self.belief_causes();
+        clamp01(1.0 - c.age - c.lame_duck - c.poll)
+    }
+
+    /// Each reason the clients doubt that the patron lasts, as a loss of belief (contagion is a multiplier).
+    pub fn belief_causes(&self) -> BeliefCauses {
         let left = self.term_end.saturating_sub(self.season).min(3);
-        let lame_duck = if left < 3 {
-            LAME_DUCK_PENALTY * f64::from(3 - left)
-        } else {
-            0.0
-        };
-        let poll = 0.5 * (0.5 - self.poll).max(0.0);
-        clamp01(1.0 - age - lame_duck - poll)
+        BeliefCauses {
+            age: AGE_PENALTY * f64::from(self.age.saturating_sub(60)),
+            lame_duck: LAME_DUCK_PENALTY * f64::from(3 - left),
+            poll: 0.5 * (0.5 - self.poll).max(0.0),
+            contagion: 1.0 - CONTAGION * self.defected_count() as f64 / CLIENTS as f64,
+        }
     }
 
     /// Rents a client expects from the patron and from the strongest rival.
@@ -263,7 +280,7 @@ impl PatronalSim {
             .filter(|&i| !self.clients[i].defected)
             .map(|i| CLIENT_SPECS[i].mobilization * self.loyalty_of(i))
             .sum();
-        loyal / total
+        (loyal / total).abs()
     }
 
     /// Changes one client's access by `delta` points within the budget.
@@ -348,12 +365,12 @@ impl PatronalSim {
         Ok(())
     }
 
-    /// Vote share in an election now: poll plus the mobilization of loyal clients.
+    /// Vote share in an election now: poll plus the mobilization of clients, weighted by their loyalty.
     pub fn expected_vote(&self) -> f64 {
         let total: f64 = CLIENT_SPECS.iter().map(|s| s.mobilization).sum();
         let mobilized: f64 = (0..CLIENTS)
             .filter(|&i| !self.clients[i].defected && self.clients[i].access >= 1)
-            .map(|i| CLIENT_SPECS[i].mobilization)
+            .map(|i| CLIENT_SPECS[i].mobilization * self.clients[i].loyalty)
             .sum();
         VOTE_POLL_WEIGHT * self.poll + (1.0 - VOTE_POLL_WEIGHT) * mobilized / total
     }
