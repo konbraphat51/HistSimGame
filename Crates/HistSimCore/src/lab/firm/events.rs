@@ -58,6 +58,8 @@ pub enum Figure {
     ExportTarget,
     /// Plan target.
     PlanTarget,
+    /// Target set for the coming year.
+    NextTarget,
     /// Inputs delivered, including hoard and expediter.
     Inputs,
     /// Output as reported to the ministry.

@@ -101,22 +101,27 @@ impl FirmSim {
                 stock: worst,
                 blocked: blocked[worst.index()].clone(),
                 slack: 0.0,
+                limiting: None,
             };
         }
-        let mut best: Option<(Stock, f64)> = None;
+        let mut best: Option<(Stock, f64, Verb)> = None;
         for verb in &open {
             for r in verb.requirements() {
                 let slack = (self.stock(r.stock) - r.need) / r.need.max(0.05);
-                if best.is_none_or(|(_, s)| slack < s) {
-                    best = Some((r.stock, slack));
+                if best.is_none_or(|(_, s, _)| slack < s) {
+                    best = Some((r.stock, slack, *verb));
                 }
             }
         }
-        let (stock, slack) = best.unwrap_or((worst, 0.0));
+        let (stock, slack, limiting) = match best {
+            Some((stock, slack, verb)) => (stock, slack, Some(verb)),
+            None => (worst, 0.0, None),
+        };
         Binding {
             stock,
             blocked: Vec::new(),
             slack,
+            limiting,
         }
     }
 

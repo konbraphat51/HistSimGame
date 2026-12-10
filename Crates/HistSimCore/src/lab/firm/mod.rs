@@ -40,8 +40,10 @@ pub struct Binding {
     pub stock: Stock,
     /// Verbs it blocks now (empty when nothing is blocked yet).
     pub blocked: Vec<Verb>,
-    /// When nothing is blocked: the smallest margin (stock level minus the largest need) among verbs that use it.
+    /// When nothing is blocked: the relative margin of the tightest requirement of the binding stock.
     pub slack: f64,
+    /// When nothing is blocked: the verb whose requirement is tightest.
+    pub limiting: Option<Verb>,
 }
 
 /// State of the liberal host.
@@ -168,6 +170,11 @@ impl FirmSim {
     /// Years elapsed (a turn is one year).
     pub fn year(&self) -> u32 {
         self.year
+    }
+
+    /// The turn in progress (one more than the completed years); log entries carry it.
+    pub fn turn(&self) -> u32 {
+        self.year + 1
     }
 
     /// Whether the legal entity is alive.
@@ -297,20 +304,19 @@ impl FirmSim {
         match self.host {
             Host::Liberal => vec![
                 (Figure::PricePct, pct(year::PRICES[self.lib.price_idx])),
-                (Figure::SharePct, pct(self.lib.share)),
                 (Figure::Capacity, self.capacity.round()),
                 (Figure::Debt, self.debt.round()),
                 (Figure::WagePct, pct(self.wage)),
                 (Figure::TariffYears, self.lib.tariff_years as f64),
             ],
             Host::Developmental => vec![
-                (Figure::ExportTarget, self.dev.target.round()),
+                (Figure::NextTarget, self.dev.target.round()),
                 (Figure::Misses, self.dev.misses as f64),
                 (Figure::Capacity, self.capacity.round()),
                 (Figure::Debt, self.debt.round()),
             ],
             Host::Planning => vec![
-                (Figure::PlanTarget, self.plan.target.round()),
+                (Figure::NextTarget, self.plan.target.round()),
                 (Figure::Hoard, self.plan.hoard.round()),
                 (Figure::Padding, f64::from(self.plan.padding)),
                 (Figure::BelowYears, self.plan.below as f64),
@@ -375,7 +381,7 @@ impl FirmSim {
 
     pub(super) fn note(&mut self, kind: EventKind) {
         self.log.push(Event {
-            year: self.year,
+            year: self.turn(),
             kind,
         });
     }
@@ -441,7 +447,7 @@ impl FirmSim {
             _ => false,
         };
         self.alive = false;
-        self.ended = Some((cause, self.year));
+        self.ended = Some((cause, self.turn()));
         self.capacity = 0.0;
         self.cash = 0.0;
         self.debt = 0.0;

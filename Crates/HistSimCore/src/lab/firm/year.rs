@@ -45,7 +45,6 @@ impl FirmSim {
         }
         let binding = self.binding().stock;
         self.binding_years[binding.index()] += 1;
-        self.year += 1;
         let shocks = self.world.next_year();
         self.figures.clear();
         self.risks.clear();
@@ -67,6 +66,7 @@ impl FirmSim {
         if let Some(cause) = ended {
             self.end_entity(cause);
         }
+        self.year += 1;
     }
 
     fn push_world_figures(&mut self, s: &Shocks) {
