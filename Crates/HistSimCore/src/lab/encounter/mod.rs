@@ -48,6 +48,10 @@ const DEPENDENCY_DECAY: f64 = 0.05;
 const TRUST_FAIRNESS: f64 = 0.02;
 /// Yearly trust loss at full imbalance.
 const TRUST_IMBALANCE: f64 = 0.05;
+/// Ceiling reduction per band of gap between the sides.
+const TRUST_CEILING_PER_BAND: f64 = 0.04;
+/// Ceiling reduction when the valuation classes differ.
+const TRUST_CEILING_UNLIKE: f64 = 0.10;
 /// Yearly trust decay without a channel.
 const TRUST_IDLE_DECAY: f64 = 0.01;
 /// Base yearly gain of Knowledge of Partner while a channel runs.
@@ -595,6 +599,16 @@ impl EncounterSim {
         }
     }
 
+    /// Highest trust the pair can reach: it falls with the band gap and with unlike valuation classes.
+    pub fn trust_ceiling(&self) -> f64 {
+        let unlike = if self.classes()[0] != self.classes()[1] {
+            TRUST_CEILING_UNLIKE
+        } else {
+            0.0
+        };
+        (1.0 - TRUST_CEILING_PER_BAND * self.band_gap() - unlike).clamp(0.2, 1.0)
+    }
+
     /// Trust a protocol needs; the pair's default protocol needs only half ("always works at low volume").
     pub fn trust_need(&self, protocol: Protocol) -> f64 {
         let need = protocol.spec().trust_min;
@@ -955,7 +969,7 @@ impl EncounterSim {
         let ledger = spec.balance_memory >= 0.9;
         let noise = if ledger { 0.20 } else { 0.10 };
         let lead = if ledger {
-            0.012 * (f64::from(self.sides[0].band) - f64::from(self.sides[1].band)).clamp(-4.0, 4.0)
+            0.003 * (f64::from(self.sides[0].band) - f64::from(self.sides[1].band)).clamp(-4.0, 4.0)
         } else {
             0.0
         };
@@ -978,7 +992,7 @@ impl EncounterSim {
                 -TRUST_IMBALANCE * imbalance
             },
         };
-        self.trust = (self.trust + parts.total()).clamp(0.0, 1.0);
+        self.trust = (self.trust + parts.total()).clamp(0.0, self.trust_ceiling());
         report.trust = parts;
     }
 

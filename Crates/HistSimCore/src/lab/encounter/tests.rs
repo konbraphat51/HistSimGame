@@ -293,3 +293,18 @@ fn every_pair_runs_without_panicking() {
         }
     }
 }
+
+#[test]
+fn trust_never_exceeds_the_ceiling_of_the_pair() {
+    let mut sim = pair(Archetype::Band, Archetype::Liberal);
+    let ceiling = sim.trust_ceiling();
+    assert!(
+        ceiling < 0.8,
+        "a five-band gap between unlike classes caps trust"
+    );
+    sim.open_channel(Protocol::Gift).unwrap();
+    sim.step_years(60);
+    assert!(sim.trust() <= ceiling + 1e-9);
+    let like = pair(Archetype::Liberal, Archetype::Liberal);
+    assert!(like.trust_ceiling() > ceiling);
+}
