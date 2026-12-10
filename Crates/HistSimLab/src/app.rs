@@ -186,22 +186,32 @@ impl App {
 
     fn draw_menu(&self, frame: &mut Frame, area: Rect) {
         let lang = self.lang;
+        let lines_per_item = menu_lines_per_item(self.labs.len(), area.height);
         let items: Vec<ListItem> = self
             .labs
             .iter()
             .enumerate()
             .map(|(i, lab)| {
-                ListItem::new(vec![
-                    Line::from(Span::styled(
-                        format!("{}. {}", menu_shortcut(i), lab.title(lang)),
-                        Style::new().add_modifier(Modifier::BOLD),
-                    )),
-                    Line::from(Span::raw(format!("   {}", lab.summary(lang)))),
-                    Line::from(Span::styled(
+                let mut lines = vec![Line::from(Span::styled(
+                    format!("{}. {}", menu_shortcut(i), lab.title(lang)),
+                    Style::new().add_modifier(Modifier::BOLD),
+                ))];
+                // the selected entry keeps its details when the list is compact
+                let detail = if i == self.selected {
+                    3
+                } else {
+                    lines_per_item
+                };
+                if detail >= 2 {
+                    lines.push(Line::from(Span::raw(format!("   {}", lab.summary(lang)))));
+                }
+                if detail >= 3 {
+                    lines.push(Line::from(Span::styled(
                         format!("   {}", lab.design_docs().join(", ")),
                         Style::new().fg(Color::DarkGray),
-                    )),
-                ])
+                    )));
+                }
+                ListItem::new(lines)
             })
             .collect();
         let list = List::new(items)
@@ -269,6 +279,13 @@ pub fn centered(area: Rect, percent_x: u16, percent_y: u16) -> Rect {
 }
 
 /// Display width of one footer entry as drawn by `draw_footer`.
+/// Lines each unselected menu entry gets (title, summary, design docs) so that every lab fits in `height` when possible.
+pub fn menu_lines_per_item(count: usize, height: u16) -> usize {
+    // the selected entry always takes three lines, so reserve two extra rows for it
+    let rows = usize::from(height.saturating_sub(4));
+    (1..=3).rev().find(|&n| n * count <= rows).unwrap_or(1)
+}
+
 /// Menu quick key for the lab at `index`: `1`–`9`, then `a`, `b`, `c`, ... (skipping the menu's own `j`, `k`, `q`).
 pub fn menu_shortcut(index: usize) -> char {
     if index < 9 {

@@ -68,3 +68,14 @@ fn footer_keeps_help_and_menu_keys_at_narrow_width() {
     let wide = histsim_lab::app::fit_footer_keys(&keys, &pinned, 200);
     assert_eq!(wide.len(), keys.len() + pinned.len());
 }
+
+#[test]
+fn menu_shows_every_lab_at_small_size() {
+    let app = App::new(4);
+    let screen = render(&app, 80, 24);
+    for lab in &app.labs {
+        assert!(screen.contains(lab.title(app.lang)), "missing {}", lab.id());
+    }
+    assert_eq!(histsim_lab::app::menu_lines_per_item(12, 40), 3);
+    assert_eq!(histsim_lab::app::menu_lines_per_item(12, 22), 1);
+}
