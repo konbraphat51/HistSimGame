@@ -103,7 +103,7 @@ fn header_lines(premise: &Premise, width: u16, lang: Lang) -> Vec<Line<'static>>
             lang.pick(premise.dilemma.0, premise.dilemma.1),
         ),
         (
-            lang.pick("Binding stock", "束縛する資源"),
+            lang.pick("Binding stock", "拘束ストック"),
             Color::Magenta,
             lang.pick(premise.binding.0, premise.binding.1),
         ),

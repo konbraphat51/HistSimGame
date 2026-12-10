@@ -232,7 +232,7 @@ impl Lab for RegimesLab {
     fn summary(&self, lang: Lang) -> &'static str {
         lang.pick(
             "Four one-minute scenarios: feel each new archetype's dilemma and binding stock instead of reading about it.",
-            "4つの1分シナリオ: 新しい体制ごとのジレンマと束縛する資源を、読むのではなく体で感じる。",
+            "4つの1分シナリオ: 新しい体制ごとのジレンマと拘束ストックを、読むのではなく体で感じる。",
         )
     }
 

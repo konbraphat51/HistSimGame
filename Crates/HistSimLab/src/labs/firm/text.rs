@@ -396,7 +396,7 @@ pub fn figure_label(host: Host, figure: Figure, lang: Lang) -> &'static str {
         Figure::Capacity => lang.pick("Capacity", "能力"),
         Figure::WagePct => lang.pick("Wage level", "賃金水準"),
         Figure::PricePct => lang.pick("Price", "価格"),
-        Figure::TariffYears => lang.pick("Tariff years left", "関税の残年"),
+        Figure::TariffYears => lang.pick("Tariff left (yr)", "関税の残年"),
         Figure::Misses => lang.pick("Missed in a row", "連続未達"),
         Figure::Hoard => lang.pick("Hoarded inputs", "退蔵投入物"),
         Figure::Padding => lang.pick("Reports padded", "報告の水増し"),
