@@ -170,15 +170,19 @@ classDiagram
 | `labs/mod.rs`                     | Lab registry in menu order                                                    |
 | `labs/<topic>`                    | One lab's state wrapper and drawing; text tables for both languages           |
 
-| Core module (`histsim_core::lab`) | Model                                                                                             |
-| --------------------------------- | ------------------------------------------------------------------------------------------------- |
-| `heritage`                        | Phonology, regular sound change, lexicon and gap filling, cuisine copy-mutate, tea-route demo     |
-| `divergence`                      | 24 physical macro-regions, Malthusian and hazard dynamics, Monte Carlo, "why here?" decomposition |
-| `knowledge`                       | Knowledge graph with four components, discovery hazard, channel diffusion, carrier-based loss     |
-| `culture`                         | Practice dials, transmission biases, contamination, support and preference-falsification cascade  |
-| `allocation`                      | Reciprocity, redistribution and market solvers, report bias, dual-track and controlled prices     |
-| `legal`                           | Clause ladders, archetype procedures with veto players, five stocks, enforcement and tension      |
-| `warfare`                         | Cohesion battle resolver with pursuit, supply and command-delay campaign, Fearon bargaining       |
-| `colony`                          | Light-lag messaging, relativistic voyages, charters, autonomy drift, interest-in-transit pricing  |
+| Core module (`histsim_core::lab`) | Model                                                                                                                                  |
+| --------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
+| `heritage`                        | Phonology, regular sound change, lexicon and gap filling, cuisine copy-mutate, tea-route demo                                          |
+| `divergence`                      | 24 physical macro-regions, Malthusian and hazard dynamics, Monte Carlo, "why here?" decomposition                                      |
+| `knowledge`                       | Knowledge graph with four components, discovery hazard, channel diffusion, carrier-based loss                                          |
+| `culture`                         | Practice dials, transmission biases, contamination, support and preference-falsification cascade                                       |
+| `allocation`                      | Reciprocity, redistribution and market solvers, report bias, dual-track and controlled prices                                          |
+| `legal`                           | Clause ladders, archetype procedures with veto players, five stocks, enforcement and tension                                           |
+| `warfare`                         | Cohesion battle resolver with pursuit, supply and command-delay campaign, Fearon bargaining                                            |
+| `colony`                          | Light-lag messaging, relativistic voyages, charters, autonomy drift, interest-in-transit pricing                                       |
+| `firm`                            | Organization stocks, five host-regime verb sets, ratchet, confiscation and raids, house continuity, same-seed host comparison          |
+| `gateway`                         | Two-sided valuation of one basket, estimate noise shrinking with Knowledge of Partner, contamination, gains capture, scenario failures |
+| `encounter`                       | Atlas data (archetypes, valuation classes, protocols), class matrix, band and gateway gating, channel simulation with failure hazard   |
+| `regimes`                         | Complementary opposition, roving vs stationary bandit horizon, patronal defection cascade, commune exit under sharing                  |
 
 Lab tests: model unit tests sit next to each core module; headless `TestBackend` tests are in `Crates/HistSimLab/tests/<topic>.rs` (rendering at several sizes, keys, Japanese, determinism).

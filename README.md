@@ -49,7 +49,7 @@ Try the same scenario as Great Britain (exact market figures), Qing (census-limi
 
 ```bash
 cargo test                                          # all tests (core + TUI + lab rendering tests)
-cargo run --release -p histsim_lab -- [lab] [seed]  # experience labs (lab: heritage, divergence, knowledge, culture, allocation, legal, warfare, colony)
+cargo run --release -p histsim_lab -- [lab] [seed]  # experience labs (lab: heritage, divergence, knowledge, culture, allocation, legal, warfare, colony, firm, gateway, encounter, regimes)
 cargo run -p histsim_core --example headless_run    # AI-only 150-year run with decade summaries
 cargo fmt && cargo clippy                           # format and lint Rust
 pnpm dlx prettier@3 --write "**/*.md"               # format Markdown
@@ -58,5 +58,5 @@ pnpm dlx prettier@3 --write "**/*.md"               # format Markdown
 ## Documents
 
 - Design: [Docs/Design/](./Docs/Design/). Start with [Overview.md](./Docs/Design/Overview.md); its §12 lists all 28 design documents (regimes, exchange, economy, map, geography, language and heritage, culture, technology, law, war, AI, eras, space, UI, events, progression, presentation, multiplayer, evaluation, references)
-- Experience labs: [Docs/Labs/README.md](./Docs/Labs/README.md). Five-minute playable prototypes of eight design aspects (language and heritage, geography and divergence, technology, culture and religion, economy, law and agency, war and bargaining, space colony) with play guides
+- Experience labs: [Docs/Labs/README.md](./Docs/Labs/README.md). Five-minute playable prototypes of twelve design aspects (language and heritage, geography and divergence, technology, culture and religion, economy, law and agency, war and bargaining, space colony, firms under host regimes, firms as gateways, encounters between systems, four new regimes) with play guides
 - Code architecture: [Docs/Architecture.md](./Docs/Architecture.md)

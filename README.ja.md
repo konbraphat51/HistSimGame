@@ -49,7 +49,7 @@ cargo run --release -p histsim_lab -- heritage 42  # ラボを直接、シード
 
 ```bash
 cargo test                                          # 全テスト（コア＋TUI＋ラボの描画テスト）
-cargo run --release -p histsim_lab -- [lab] [seed]  # 体験ラボ（lab: heritage, divergence, knowledge, culture, allocation, legal, warfare, colony）
+cargo run --release -p histsim_lab -- [lab] [seed]  # 体験ラボ（lab: heritage, divergence, knowledge, culture, allocation, legal, warfare, colony, firm, gateway, encounter, regimes）
 cargo run -p histsim_core --example headless_run    # AIのみで150年走らせ10年ごとに要約
 cargo fmt && cargo clippy                           # Rustの整形とリント
 pnpm dlx prettier@3 --write "**/*.md"               # Markdownの整形
@@ -58,5 +58,5 @@ pnpm dlx prettier@3 --write "**/*.md"               # Markdownの整形
 ## ドキュメント
 
 - 設計: [Docs/Design/](./Docs/Design/)。まず [Overview.ja.md](./Docs/Design/Overview.ja.md) を読む。その §12 に全28本の設計書（体制、交換、経済、地図、地理、言語と文化遺産、文化、技術、法、戦争、AI、時代、宇宙、UI、イベント、進行、表現、マルチプレイ、評価、参考文献）の一覧がある
-- 体験ラボ: [Docs/Labs/README.ja.md](./Docs/Labs/README.ja.md)。設計の8側面（言語と継承、地理と分岐、技術、文化と宗教、経済、法と統治能力、戦争と交渉、宇宙植民地）をそれぞれ約5分で体験できる試作と、その遊び方ガイド
+- 体験ラボ: [Docs/Labs/README.ja.md](./Docs/Labs/README.ja.md)。設計の12側面（言語と継承、地理と分岐、技術、文化と宗教、経済、法と統治能力、戦争と交渉、宇宙植民地、ホスト体制の下の企業、ゲートウェイとしての企業、体制の出会い、新しい4体制）をそれぞれ約5分で体験できる試作と、その遊び方ガイド
 - コード構成: [Docs/Architecture.ja.md](./Docs/Architecture.ja.md)
